@@ -1,20 +1,28 @@
-# Convenience targets (each one is a thin wrapper around a script)
+# Common tasks.  Python 3.9+ with the packages of python/pyproject.toml; other tools only where a target needs them.
 PY ?= python3
+export PYTHONPATH := $(CURDIR)/python
 
-.PHONY: all smoke test python rtl hls matlab emit vectors figures report artifact artifact-check clean
+.PHONY: all test smoke python rtl lint netlist hls matlab demo experiments experiments-quick emit vectors figures animations films hero report artifact artifact-check check clean
 
 all: test
+
+test: python hls rtl matlab
 
 smoke:                 ## everything the installed tools can run
 	./scripts/smoke_test.sh
 
-test: python hls rtl matlab
-
-python:                ## unit tests, overflow checks, schedule invariants
+python:                ## models, schedule, trace, overflow checks; generated files, pictures and texts up to date
 	$(PY) -m pytest -q python/tests
 
-rtl:                   ## Icarus Verilog, every vector set, both adder styles
+rtl:                   ## Icarus Verilog: every vector set, compact and multi-port memory, both adder styles
 	$(PY) scripts/run_rtl.py
+
+lint:                  ## Verilator: 20 configurations, warnings are errors
+	$(PY) scripts/lint_rtl.py
+
+netlist:               ## Yosys: every vector set through the synthesised netlist, both architectures
+	$(PY) scripts/run_netlist.py --arch 1
+	$(PY) scripts/run_netlist.py --arch 0
 
 hls:                   ## C simulation of the HLS kernels with g++
 	$(PY) scripts/run_hls_csim.py
@@ -22,17 +30,38 @@ hls:                   ## C simulation of the HLS kernels with g++
 matlab:                ## MATLAB/Octave model against the vectors
 	octave --no-gui --eval "addpath('matlab'); run_tests"
 
-emit:                  ## regenerate rtl/dct8_ctrl.v, rtl/dct8_sched_params.vh, hls/src/dct8_sched.h
+demo:                  ## the self-checking demos, pictures in demo/out/
+	$(PY) demo/run_all.py
+
+experiments-quick:     ## short versions of the experiments, nothing is written
+	$(PY) experiments/run_all.py --quick
+
+experiments:           ## all experiments; rewrites experiments/results and docs/fpga.md
+	$(PY) experiments/run_all.py
+	$(PY) scripts/report_fpga.py
+
+emit:                  ## regenerate the Verilog and HLS files that come from the schedule
 	cd python && $(PY) -m dct8 emit
 
 vectors:               ## regenerate the golden vectors
 	cd python && $(PY) -m dct8 vectors
 
-figures:               ## regenerate figures/
+figures:               ## regenerate figures/ and its index
 	$(PY) scripts/make_figures.py
 
-report:                ## regenerate docs/results.md
+animations:            ## animations/*.svg: memory, flow graph, 8 x 8 block and Artix-7, clock by clock
+	$(PY) scripts/make_animations.py
+
+films:                 ## the same as MP4 and GIF (rsvg-convert, ffmpeg; about fifteen minutes)
+	$(PY) scripts/make_animations.py --film
+
+hero:                  ## animations/05_photograph (Icarus Verilog) and the preview card figures/social_preview.png
+	$(PY) scripts/make_hero.py
+
+report:                ## the generated chapters in docs/: results, clock_by_clock, fpga
 	$(PY) scripts/report.py > docs/results.md
+	$(PY) scripts/report_clock.py
+	$(PY) scripts/report_fpga.py
 
 artifact:              ## recompute the data of the results page (about 70 s), rebuild it, run its JavaScript checks
 	$(PY) scripts/make_artifact.py
@@ -42,5 +71,11 @@ artifact-check:        ## fail if the committed data or page differ from a fresh
 	$(PY) scripts/make_artifact.py --check
 	node artifact/tests/selfcheck.js artifact/index.html
 
+check: artifact-check  ## compare every generated text and drawing with a fresh run
+	$(PY) scripts/report.py | diff -q - docs/results.md
+	$(PY) scripts/report_clock.py --check
+	$(PY) scripts/report_fpga.py --check
+	$(PY) scripts/make_animations.py --check
+
 clean:
-	rm -rf build python/.pytest_cache
+	rm -rf build demo/out python/.pytest_cache python/*.egg-info

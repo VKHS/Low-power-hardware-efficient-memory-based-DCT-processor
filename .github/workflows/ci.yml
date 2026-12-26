@@ -5,40 +5,50 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   python:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install
         run: pip install -e "python[test]"
-      - name: Unit tests, overflow checks, schedule invariants, generated files up to date
+      - name: Models, schedule, trace, overflow checks; generated files, chapters, drawings and texts up to date
         run: pytest -q python/tests
       - name: Command-line tools
         run: |
           python -m dct8 info
           python -m dct8 emit --root /tmp/emit
           diff /tmp/emit/rtl/dct8_ctrl.v rtl/dct8_ctrl.v
+          diff /tmp/emit/rtl/dct8_store.v rtl/dct8_store.v
           diff /tmp/emit/hls/src/dct8_sched.h hls/src/dct8_sched.h
 
   artifact:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "22"
       - name: Install
         run: pip install -e "python[test]"
       - name: Results page - evidence and page equal a fresh run
         run: python scripts/make_artifact.py --check
-      - name: Results page - JavaScript checks against the vectors
+      - name: Animations equal a fresh drawing from the cycle-accurate models, and the films show them
+        run: python scripts/make_animations.py --check
+      - name: Results page - JavaScript checks against the vectors and the trace
         run: node artifact/tests/selfcheck.js artifact/index.html
       - name: Results page - every in-browser check passes (headless Chrome)
         run: |
@@ -50,20 +60,48 @@ jobs:
   rtl:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install Icarus Verilog and Verilator
         run: sudo apt-get update && sudo apt-get install -y iverilog verilator
-      - name: Lint (Verilator)
-        run: |
-          verilator --lint-only -Wall -Wno-fatal -Irtl rtl/*.v --top-module dct8_core
-          verilator --lint-only -Wall -Wno-fatal -Irtl rtl/*.v --top-module dct2d_8x8
-      - name: Simulate every vector set, both adder styles
+      - name: Lint of 20 configurations, warnings are errors (Verilator)
+        run: python3 scripts/lint_rtl.py
+      - name: Every vector set, compact and multi-port memory, both adder styles (Icarus Verilog)
         run: python3 scripts/run_rtl.py
+      - name: Both rotation units over all inputs at W = 8, and random blocks with gaps, pauses and resets (Verilator)
+        run: python3 experiments/run_all.py --quick -v rtl_exhaustive rtl_stress
+
+  netlist:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        arch: [1, 0]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Yosys and Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y yosys iverilog
+      - name: Every vector set through the synthesised netlist, ARCH = ${{ matrix.arch }}
+        run: python3 scripts/run_netlist.py --arch ${{ matrix.arch }}
+
+  demos:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          sudo apt-get update && sudo apt-get install -y iverilog verilator yosys
+          pip install -e "python[test,figures]"
+      - name: Quick smoke test
+        run: bash scripts/smoke_test.sh quick
+      - name: Self-checking demos
+        run: python demo/run_all.py
 
   hls-csim:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: C simulation with the stand-in headers
         run: python3 scripts/run_hls_csim.py
       - name: C simulation with the official ap_int headers
@@ -74,7 +112,7 @@ jobs:
   octave:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install GNU Octave
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends octave
       - name: MATLAB model against the golden vectors

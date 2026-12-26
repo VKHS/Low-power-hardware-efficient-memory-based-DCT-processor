@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this processor or code, please cite the article below."
-title: "memory-based-dct8: low-power hardware-efficient memory-based DCT processor"
+title: "Low-power hardware-efficient memory-based DCT processor"
 authors:
   - family-names: "Khalili Sadaghiani"
     given-names: "Abdolvahab"
     orcid: "https://orcid.org/0000-0003-4870-2768"
-repository-code: "https://github.com/VKHS/memory-based-dct8"
+repository-code: "https://github.com/VKHS/Low-power-hardware-efficient-memory-based-DCT-processor"
 license: MIT
 preferred-citation:
   type: article
