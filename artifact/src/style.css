@@ -283,3 +283,56 @@ footer { max-width: 1160px; margin: 0 auto; padding: 24px 20px 48px; color: var(
   body { background: #fff; }
   .card { break-inside: avoid; }
 }
+
+/* ---- the film of the memory ---- */
+/* ---- clock by clock: the player ------------------------------------------------------ */
+.pl-screen { background: #fbfaf7; border: 1px solid #dedad1; border-radius: 12px; overflow-x: auto; }
+.pl-screen svg { display: block; width: 100%; min-width: 860px; height: auto; }
+.pl-screen:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.pl-n { font-family: var(--mono); }
+.pl-t { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.pl-w { cursor: help; }
+.pl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 14px 0 4px; font-size: 13px; color: var(--ink-2); }
+.pl-play { min-width: 74px; font-size: 14px; font-weight: 600; background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.pl-play:hover { background: var(--ink); opacity: 0.86; }
+.pl-now { display: inline-flex; align-items: baseline; gap: 6px; min-width: 84px; }
+.pl-clock { font: 650 26px/1 var(--mono); color: var(--ink); min-width: 2ch; text-align: right; }
+.pl-track { position: relative; flex: 1 1 260px; height: 34px; min-width: 200px; }
+.pl-track i { position: absolute; top: 3px; height: 6px; border-radius: 3px; transform: scaleX(0.985); }
+.pl-track i.out { top: 25px; }
+.pl-track input { position: absolute; left: -8px; width: calc(100% + 16px); top: 9px; margin: 0; height: 16px; }
+.pl input[type="range"] { accent-color: var(--s1); }
+.pl-doing { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 10px 0 14px; }
+.pl-do { border-top: 2px solid var(--grid); padding-top: 5px; min-height: 68px; font-size: 13px; line-height: 1.4; }
+.pl-do.on { border-top-color: var(--ink); }
+.pl-do i { display: block; font-style: normal; color: var(--ink-2); font-size: 12.5px; }
+.pl-do span span { display: block; padding-left: 9px; border-left: 3px solid var(--fc); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.pl-set { border-top: 1px solid var(--grid); padding-top: 6px; }
+.pl-xs { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px 16px; margin: 10px 0 14px; }
+.pl-x { display: grid; grid-template-columns: auto 1fr; font-size: 12.5px; color: var(--ink-2); align-items: baseline; }
+.pl-x i { font-style: normal; }
+.pl-x b { color: var(--ink); text-align: right; font: 600 13px var(--mono); grid-row: 1; grid-column: 2; }
+.pl-x input { grid-column: 1 / -1; width: 100%; margin: 3px 0 0; }
+.pl-banks { display: flex; flex-wrap: wrap; gap: 14px 22px; border-top: 1px solid var(--grid); padding-top: 12px; }
+.pl-bank h4 { margin: 0 0 5px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+.pl-bank > div { display: flex; flex-wrap: wrap; gap: 4px; }
+.pl-r { width: 66px; min-height: 57px; padding: 4px 6px; border-radius: 6px; background: var(--wash); border-left: 3px solid var(--fc); line-height: 1.25; overflow: hidden; }
+.pl-r i { display: block; font: 11px var(--mono); font-style: normal; color: var(--ink-2); }
+.pl-r b { display: block; font-size: 13.5px; font-weight: 650; }
+.pl-r span { display: block; font: 12px var(--mono); }
+.pl-r.empty { background: transparent; border: 1px dashed var(--grid); }
+@media (max-width: 880px) { .pl-doing { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pl-xs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .pl-doing { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pl-do strong { font-weight: 600; }
+.pl-do em { font-style: normal; display: block; color: var(--ink-2); font-size: 12.5px; }
+.pl-r.read { border-left-style: dotted; }
+.pl-r.read b, .pl-r.read span { color: var(--ink-2); font-weight: 400; }
+.segline { display: inline-flex; align-items: center; gap: 8px; }
+.seg { display: inline-flex; }
+.seg .btn { border-radius: 0; margin-left: -1px; }
+.seg .btn:first-child { border-radius: 7px 0 0 7px; margin-left: 0; }
+.seg .btn:last-child { border-radius: 0 7px 7px 0; }
+.seg .btn[aria-pressed="true"] { position: relative; z-index: 1; background: var(--wash); }
+.pl .ctl { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 10px 0 2px; font-size: 13px; color: var(--ink-2); }
+.pl select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 7px; padding: 4px 8px; }
+.pl + .note { color: var(--ink-2); font-size: 13px; max-width: 90ch; }

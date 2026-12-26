@@ -2,10 +2,10 @@
  "schema": 1,
  "meta": {
   "title": "Low-power hardware-efficient memory-based DCT processor",
-  "repository": "https://github.com/VKHS/memory-based-dct8",
+  "repository": "https://github.com/VKHS/Low-power-hardware-efficient-memory-based-DCT-processor",
   "source": {
-   "sha256": "d251e197c91e27b373f0e78b333971145c3c541ca03712ddf3147fa3105d3b79",
-   "n_files": 55
+   "sha256": "3d554a5893c903a957fbddc6bb471f5f417168b622e1517fb5b50b55b46aa555",
+   "n_files": 56
   },
   "environment": {
    "python": "3.13.18",
@@ -6332,7 +6332,7 @@
   ]
  },
  "cost": {
-  "basis": "operators counted from the RTL structure by dct8.cost, not synthesis",
+  "basis": "operators counted from the RTL structure (direct form, ARCH = 0) by dct8.cost, not synthesis",
   "rows": [
    {
     "mode": "table1",
@@ -7469,6 +7469,65 @@
    "detail": "10/10 schedule faults; range scan flags 18 of 42 nodes"
   }
  ],
+ "experiments": {
+  "basis": "measured with open tools, stored in experiments/results",
+  "rtl_sha256": "a222bf1fc854041d6c81762ad0cf6500dad4ba9bc647dda8355a3e5eb4799657",
+  "tools": {
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "nextpnr-himbaechel": "\"nextpnr-himbaechel\" -- Next Generation Place and Route (Version nextpnr-0.11.1-229-g08f929de) with experiments/fpga/nextpnr_carry_bypass.patch",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+  },
+  "fpga": [
+   {
+    "arch": "ARCH = 1",
+    "memory": "compact",
+    "w": 14,
+    "lut": 718,
+    "ff": 336,
+    "dsp": 0,
+    "device": "XC7A50T-1",
+    "seeds": 5,
+    "mhz_median": 98.8,
+    "mhz_min": 93.6,
+    "mhz_max": 106.1,
+    "slices": 312
+   },
+   {
+    "arch": "ARCH = 0",
+    "memory": "multi-port banks",
+    "w": 14,
+    "lut": 1557,
+    "ff": 372,
+    "dsp": 0,
+    "device": "XC7A50T-1",
+    "seeds": 5,
+    "mhz_median": 75.5,
+    "mhz_min": 66.8,
+    "mhz_max": 77.1,
+    "slices": 487
+   }
+  ],
+  "exhaustive": {
+   "w": [
+    8,
+    10,
+    12,
+    14
+   ],
+   "inputs": 858980352,
+   "wrong": 0
+  },
+  "random": {
+   "words": 196860790,
+   "wrong": 0
+  },
+  "netlists": {
+   "checked": 15,
+   "vector_sets": 8,
+   "failed": 0
+  }
+ },
  "claims": [
   {
    "id": "C1",
@@ -7556,7 +7615,7 @@
    "id": "C11",
    "kind": "cost",
    "basis": "built",
-   "claim": "Zero multipliers; two-input adders at W = 14: 22 (Table 1), 28 (CORDIC-II). Counted from the RTL structure, not synthesised.",
+   "claim": "Zero multipliers; two-input adders at W = 14 in the direct form (ARCH = 0): 22 (Table 1), 28 (CORDIC-II). Counted from the RTL structure, not synthesised.",
    "evidence": "dct8.cost.processor_cost",
    "reproduce": "python scripts/report.py"
   },
@@ -7580,9 +7639,25 @@
    "id": "C14",
    "kind": "hardware",
    "basis": "pending",
-   "claim": "LUT, FF, maximum frequency and power of this repository's RTL on the same device.",
+   "claim": "LUT, FF, maximum frequency and power of this repository's RTL on the same device with Vivado.",
    "evidence": "scripts/vivado_synth.tcl, hls/run_hls.tcl",
    "reproduce": "vivado -mode batch -source scripts/vivado_synth.tcl"
+  },
+  {
+   "id": "C15",
+   "kind": "hardware",
+   "basis": "tools",
+   "claim": "With open tools the 8-point processor at W = 14 takes 718 LUT, 336 FF and 0 DSP (Yosys) and runs at 99 MHz on an Artix-7 XC7A50T-1 (nextpnr, median of 5 placements). With general multi-port memories (ARCH = 0) it takes 1,557 LUT and runs at 76 MHz.",
+   "evidence": "experiments/results/synthesis.json, place_route.json; docs/fpga.md",
+   "reproduce": "python3 experiments/run_all.py synthesis place_route"
+  },
+  {
+   "id": "C16",
+   "kind": "equivalence",
+   "basis": "tools",
+   "claim": "Both forms of the RTL return the same words: the rotation units for all 858,980,352 inputs at W = 8, 10, 12 and 14, the processors for 196,860,790 words of random blocks with gaps, pauses and resets. 15 synthesised netlists reproduce their vector sets.",
+   "evidence": "experiments/results/rtl_exhaustive.json, rtl_stress.json, synthesis.json",
+   "reproduce": "python3 experiments/run_all.py rtl_exhaustive rtl_stress synthesis"
   }
  ]
 }

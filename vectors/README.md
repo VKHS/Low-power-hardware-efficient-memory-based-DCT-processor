@@ -11,3 +11,22 @@ first-output cycle of every set.
 | `<set>_in.txt` | one valid block per line (8 or 64 decimal inputs, 2-D blocks row-major) |
 | `<set>_out.txt` | the matching outputs (1-D: Y0..Y7; 2-D: X[u][v] row-major) |
 | `schedule.json` | the modulo schedule and register allocation |
+
+## The nine sets
+
+They contain extreme values in every combination of corners, impulses, Nyquist patterns, image rows, random data and gaps of whole blocks.
+
+| vector set | processor | W | SS | micro-rotations | notes |
+|---|---|---|---|---|---|
+| `dct8_t1_w14` | 1-D | 14 | 000 | Table 1 | default configuration |
+| `dct8_c2_w14` | 1-D | 14 | 000 | CORDIC-II | |
+| `dct8_t1_w10ss` | 1-D | 10 | 111 | Table 1 | |
+| `dct8_c2_w12ss` | 1-D | 12 | 010 | CORDIC-II | G = 2 |
+| `dct8_t1_w8ss` | 1-D | 8 | 111 | Table 1 | no fractional bit (F = 0) |
+| `dct2d_t1` | 2-D | 14 / 16 | 000 / 111 | Table 1 | integer output |
+| `dct2d_c2` | 2-D | 14 / 16 | 000 / 111 | CORDIC-II | integer output |
+| `dct2d_c2_f2` | 2-D | 14 / 16 | 000 / 111 | CORDIC-II | two fractional output bits |
+| `dct2d_t1_w10` | 2-D | 10 / 10 | 111 / 111 | Table 1 | final stage is a left shift |
+
+Every implementation returns every word: the Verilog with both architectures and both adder styles, its netlists, the HLS block, cycle and 2-D kernels, and the
+MATLAB model. The test benches of the Verilog and of the HLS kernels also check the latency (16 or 97 clocks), the index of the coefficient and the `last` flag.

@@ -1,0 +1,21 @@
+{
+ "01_memory": {
+  "seconds": 46,
+  "drawing_sha256": "f0f789c290ba8d9a6df13a554ddc3b04dd7fbf297b9bedc2b544c5514ea36fb0"
+ },
+ "02_flow_graph": {
+  "seconds": 40,
+  "drawing_sha256": "ad07c912f1bdb662dd3c6112eb1090403917bcc26c5281be59cb72442cfb2453"
+ },
+ "03_block_8x8": {
+  "seconds": 28,
+  "drawing_sha256": "4de52cb5d5b2ae7e48cb2612ee36a159c054c69d5584a21d15b13ffd81335501"
+ },
+ "04_artix7": {
+  "seconds": 33,
+  "drawing_sha256": "e5781a115e09cfe51e5c824b1feda7e06b7aa6717d920e4d5826dd427e682352"
+ },
+ "05_photograph": {
+  "seconds": 9
+ }
+}

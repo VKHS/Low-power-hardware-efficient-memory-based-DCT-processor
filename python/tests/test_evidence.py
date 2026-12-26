@@ -124,8 +124,14 @@ def test_claims_are_complete():
     claims = EVIDENCE["claims"]
     assert [c["id"] for c in claims] == [f"C{i}" for i in range(1, len(claims) + 1)]
     for c in claims:
-        assert c["basis"] in {"built", "ci", "paper", "pending"}, c
+        assert c["basis"] in {"built", "ci", "paper", "tools", "pending"}, c
         assert c["claim"] and c["evidence"] and c["reproduce"], c
+
+
+def test_quoted_experiments_are_the_stored_ones():
+    d = evidence.experiments(ROOT)
+    assert d == EVIDENCE["experiments"], "run: python3 scripts/make_artifact.py"
+    assert d["exhaustive"]["wrong"] == d["random"]["wrong"] == d["netlists"]["failed"] == 0 and len(d["fpga"]) == 2
 
 
 # ---------------------------------------------------------------- the report and the page agree

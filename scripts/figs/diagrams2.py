@@ -153,7 +153,7 @@ def flow(path_out) -> None:
     arrow(ax, (3.3, 7.4), (3.9, 7.4), ms=8)
     arrow(ax, (3.3, 4.25), (3.9, 4.25), ms=8)
     gens = [("rtl/dct8_ctrl.v", "decoders of the 3-bit phase", 7.75),
-            ("rtl/dct8_sched_params.vh", "bank sizes, latency", 6.65),
+            ("rtl/dct8_store.v", "19 words and their wires", 6.65),
             ("hls/src/dct8_sched.h", "same microcode for HLS", 5.55),
             ("vectors/", "9 configurations: stimulus,\nexpected words, manifest", 3.9)]
     for nm, d, yy in gens:
@@ -169,7 +169,7 @@ def flow(path_out) -> None:
     label(ax, 7.68, 7.05, "python -m dct8 emit", fs=6.4, rotation=90)
     path(ax, [(7.5, 3.75), (7.85, 3.75), (7.85, 4.5), (8.25, 4.5)], ms=7)
     label(ax, 8.3, 3.62, "python -m dct8 vectors", fs=6.4, ha="left")
-    impls = [("rtl/ + sim/", "Verilog-2005 RTL, two adder styles;\nIcarus test benches, Verilator lint",
+    impls = [("rtl/ + sim/", "Verilog-2005 RTL, both architectures;\nIcarus, Verilator, Yosys netlists",
               7.45, MR_FILL, MR_EDGE),
              ("hls/", "Vitis HLS C++: block, cycle and 2-D\nDATAFLOW kernels; g++ C simulation",
               5.85, HL_FILL, HL_EDGE),

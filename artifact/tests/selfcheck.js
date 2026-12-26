@@ -9,6 +9,8 @@
  *   that the vectors must catch
  * - the schedule checker against vectors/schedule.json, check by check against the Python
  *   checker's results, and 10 deliberate schedule faults
+ * - the film of the memory: its words against the Python trace and against the page's own model, the
+ *   places and clocks against the phase table of vectors/schedule.json
  * - freshness of evidence.json (source digest recomputed here), and, if present, that index.html
  *   embeds exactly these data and requests nothing from the network
  */
@@ -23,6 +25,7 @@ const Sha256 = require(path.join(ART, 'src', 'sha256.js'));
 const Model = require(path.join(ART, 'src', 'model.js'));
 global.Model = Model;
 const Sched = require(path.join(ART, 'src', 'sched.js'));
+const Player = require(path.join(ART, 'src', 'player.js'));
 
 let failures = 0, total = 0;
 function check(name, fn) {
@@ -186,6 +189,62 @@ check('first output cycle in the manifest equals t0 + 1 for every 1-D set', () =
   for (const [n, m] of Object.entries(manifest)) if (m.kind === 'dct8') eq(m.first_out_cycle, sj.t0 + 1, n);
 });
 
+console.log('Film of the memory');
+{
+  const page = path.join(ART, 'index.html');
+  const html = fs.existsSync(page) ? fs.readFileSync(page, 'utf8') : '';
+  const flow = JSON.parse(html.match(/<script type="application\/json" id="flow">([\s\S]*?)<\/script>/)[1]);
+  const table = JSON.parse(read('vectors', 'schedule.json')).phase_table;
+  const g = flow.golden, cfg = Player.cfgOf(g.w), N = g.blocks.map((x) => Player.values(x, cfg));
+  check("the words of three blocks equal the Python trace", () => {
+    g.blocks.forEach((_, b) => flow.words.forEach((w, i) => eq(N[b][w.name], g.raw[b][i], `block ${b}, ${w.name}`)));
+    return `${3 * flow.words.length} words`;
+  });
+  check('at every clock every unit reads from and writes to the places of vectors/schedule.json', () => {
+    let n = 0;
+    for (let t = 0; t < flow.clocks; t++) {
+      const now = Player.held(flow, t), A = Player.doing(flow, t), row = table[t % 8];
+      const there = (H, [bank, reg], b, name, what) => { const h = H[bank + reg]; ok(h && h[0] === b && h[1] === name, `clock ${t}: ${what} ${name} is not in ${bank}[${reg}]`); n++; };
+      for (const u of [0, 1]) {
+        const a = A[`BF${u}`], op = row.bf[u];
+        if (!a) continue;
+        eq(a[1].op, op.op, `clock ${t}, butterfly ${u}`);
+        op.ins.forEach((name, i) => (op.src[i][0] === 'IN' ? eq(Player.inputAt(t)[1], name, `clock ${t}: input`) : there(now, op.src[i], a[0], name, 'operand')));
+        op.outs.forEach((name, i) => there(Player.held(flow, t + 1), op.dst[i], a[0], name, 'result'));
+      }
+      if (A.MR) { eq(A.MR[1].op, row.mr_issue.op, `clock ${t}, CORDIC unit`); row.mr_issue.ins.forEach((name, i) => there(now, row.mr_issue.src[i], A.MR[0], name, 'operand')); }
+      if (A.MR2) row.mr_done.outs.forEach((name, i) => there(Player.held(flow, t + 1), row.mr_done.dst[i], A.MR2[0], name, 'result'));
+      const out = Player.outputAt(flow, t + 1);
+      if (out) there(now, ['OB', row.ob_r], out[0], out[1], 'coefficient');
+    }
+    return `${n} accesses in ${flow.clocks} clocks`;
+  });
+  check('every word equals its bars times the samples, up to rounding; the bars of the coefficients are the cosines', () => {
+    let worst = 0, off = 0;
+    g.blocks.forEach((x, b) => flow.words.forEach((w) => {
+      worst = Math.max(worst, Math.abs(Player.real(flow, w.name, N[b][w.name], cfg) - w.recipe.reduce((s, r, i) => s + r * x[i], 0)));
+    }));
+    for (const w of flow.words.filter((q) => q.name[0] === 'Y')) {
+      const k = +w.name[1];
+      w.recipe.forEach((r, i) => { off = Math.max(off, Math.abs(r - (k ? Math.SQRT2 : 1) * Math.cos((2 * i + 1) * k * Math.PI / 16))); });
+    }
+    ok(worst < 0.25 && off < 0.02, `rounding ${worst}, cosines ${off}`);
+    return `largest rounding error ${worst.toFixed(3)} grey levels, largest difference from a cosine ${off.toFixed(4)}`;
+  });
+  check('the numbers on the cards of the film are these words', () => {
+    const cards = [...html.matchAll(/data-[wy]="(\d) (\w+)"[\s\S]*?<text[^>]*>([^<]*)<\/text>/g)];
+    ok(cards.length >= 3 * (flow.words.length + 8), `${cards.length} cards`);
+    for (const [, b, name, s] of cards) {
+      const v = Player.real(flow, name, N[+b][name], cfg), r = Math.sign(v) * Math.floor(Math.abs(v) + 0.5);
+      eq(Number(s.replace('−', '-')), r + 0, `block ${b}, ${name}`);
+    }
+    return `${cards.length} cards`;
+  });
+  check('time: clock and second of the film are inverse to each other', () => {
+    for (let c = 0; c <= flow.clocks; c += 0.25) ok(Math.abs(Player.clock(flow, Player.seconds(flow, c)) - c) < 1e-9, `clock ${c}`);
+  });
+}
+
 console.log('Evidence data');
 function sourceDigest() {
   const h = crypto.createHash('sha256');
@@ -215,7 +274,7 @@ check('every cross-check of the Python run passed', () => {
   return `${evidence.cross_checks.length} checks`;
 });
 check('no claim is marked failed; every claim has a basis, evidence and a command', () => {
-  const kinds = new Set(['built', 'ci', 'paper', 'pending']);
+  const kinds = new Set(['built', 'ci', 'paper', 'tools', 'pending']);
   for (const c of evidence.claims) {
     ok(kinds.has(c.basis), `${c.id}: basis ${c.basis}`);
     ok(c.claim && c.evidence && c.reproduce, `${c.id}: incomplete`);

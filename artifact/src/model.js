@@ -87,8 +87,8 @@ const Model = (() => {
       return stageB(xa, ya, k, guard, mode);
     };
 
-    /* One 8-point block: x = 8 integers, cfg = {bIn, w, guard, ss:[a,b,c], mode} */
-    function dct8(x, cfg) {
+    /* Every word of one 8-point block: x = 8 integers, cfg = {bIn, w, guard, ss:[a,b,c], mode} */
+    function nodes(x, cfg) {
       const sum = cfg.ss[0] + cfg.ss[1] + cfg.ss[2];
       const f = cfg.w - cfg.bIn - (3 - sum);
       const val = {};
@@ -108,8 +108,9 @@ const Model = (() => {
           val[o1] = wrap(v, cfg.w);
         }
       }
-      return OUTPUTS.map((y) => val[y]);
+      return val;
     }
+    const dct8 = (x, cfg) => { const val = nodes(x, cfg); return OUTPUTS.map((y) => val[y]); };
 
     /* 8x8 block, row-major in, X[u][v] row-major out */
     function dct2d(block, c) {
@@ -124,7 +125,7 @@ const Model = (() => {
       }
       return out;
     }
-    return { dct8, dct2d, rotate, stageA, stageB };
+    return { dct8, dct2d, nodes, rotate, stageA, stageB };
   }
 
   /* derived quantities */

@@ -14,7 +14,7 @@
 <div class="top"><div class="top-in">
   <span class="brand">DCT8 evidence</span>
   <nav class="nav" aria-label="Sections">
-    <a href="#claims">Claims</a><a href="#verify">Re-run here</a><a href="#accuracy">Accuracy</a>
+    <a href="#clock">Clock by clock</a><a href="#claims">Claims</a><a href="#verify">Re-run here</a><a href="#accuracy">Accuracy</a>
     <a href="#range">Range</a><a href="#schedule">Schedule</a><a href="#cost">Cost</a>
     <a href="#hardware">Hardware</a><a href="#reproduce">Reproduce</a>
   </nav>
@@ -27,6 +27,12 @@
     <p class="cite" id="cite"></p>
     <div class="hero-stat" id="hero"></div>
     <p class="lede" id="hero-lede"></p>
+  </section>
+
+  <section id="clock">
+    <h2>Clock by clock</h2>
+    <p class="lede">Three blocks of eight samples in the 19 places of the memory. In every clock the butterflies and the CORDIC unit read words from the row, compute, and write the results back. A card is one word: its bars show how the eight samples enter it, its number is its value. Play the film, step it clock by clock, or enter your own samples.</p>
+    <div id="clock-body"><div id="flow-svg">{{FLOW_SVG}}</div></div>
   </section>
 
   <section id="claims">
@@ -78,6 +84,7 @@
 
 <script type="application/json" id="evidence">{{EVIDENCE_JSON}}</script>
 <script type="application/json" id="vectors">{{VECTORS_JSON}}</script>
+<script type="application/json" id="flow">{{FLOW_JSON}}</script>
 <script type="application/json" id="fpga">{{FPGA_JSON}}</script>
 <script>
 /*{{JS}}*/

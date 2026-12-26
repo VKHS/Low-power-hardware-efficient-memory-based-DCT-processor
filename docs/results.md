@@ -72,7 +72,7 @@ Bit-accurate 2-D processor (row W 14, column W 16, table1) -> keep the first K z
 | coins | 26.22 | 24.67 | 22.83 | 20.21 |
 | clock | 46.65 | 45.12 | 41.63 | 36.48 |
 
-## Architecture-level cost (from the RTL structure, not synthesis)
+## Architecture-level cost (from the RTL structure of the direct form, `ARCH = 0`, not synthesis)
 
 | configuration | adders | adder bits | rounding increments | register bits | memory words | multipliers |
 |---|---|---|---|---|---|---|

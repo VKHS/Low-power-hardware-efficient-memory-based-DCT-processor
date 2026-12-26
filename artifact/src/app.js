@@ -65,7 +65,7 @@ function icon(name, fill) {
 const BASIS = {
   built: ['built', 'built here', false], live: ['live', 'live in this page', true],
   ci: ['ci', 'checked in CI', false], paper: ['paper', 'quoted from the paper', false],
-  measured: ['built', 'measured with Vivado', true], pending: ['pending', 'pending', false],
+  tools: ['built', 'measured with open tools', false], measured: ['built', 'measured with Vivado', true], pending: ['pending', 'pending', false],
 };
 function chip(kind, label) {
   const [ic, text, fill] = BASIS[kind];
@@ -434,7 +434,7 @@ const countBasis = (b) => EV.claims.filter((c) => c.basis === b).length;
 function renderHero() {
   $('cite').append(`${EV.paper.citation}. `,
     h('a', { href: `https://doi.org/${EV.paper.doi}`, rel: 'noopener' }, `doi:${EV.paper.doi}`), ' · ',
-    h('a', { href: EV.meta.repository, rel: 'noopener' }, 'github.com/VKHS/memory-based-dct8'));
+    h('a', { href: EV.meta.repository, rel: 'noopener' }, 'github.com/VKHS/Low-power-hardware-efficient-memory-based-DCT-processor'));
   const words = VSETS.reduce((s, n) => s + EV.vectors.sets[n].words, 0);
   const num = h('div', { class: 'hero-num', text: '…' });
   const tiles = [
@@ -444,8 +444,8 @@ function renderHero() {
   $('hero').append(
     h('div', {}, num, h('div', { class: 'hero-cap', text: `of ${int(words)} output words reproduced bit for bit in this browser, by code that shares nothing with the Python models` })),
     ...tiles);
-  const nb = countBasis('built'), nc = countBasis('ci'), np = countBasis('paper'), nm = countBasis('measured'), nq = countBasis('pending');
-  $('hero-lede').textContent = `${EV.claims.length} claims, each with its evidence and the command that reproduces it: ${nb} computed in this build, ${nc} checked by CI jobs, ${np} quoted from the paper${nm ? `, ${nm} measured with Vivado` : ''}${nq ? `, ${nq} pending a measurement (the repository's own FPGA figures)` : ''}.`;
+  const nb = countBasis('built'), nc = countBasis('ci'), np = countBasis('paper'), no = countBasis('tools'), nm = countBasis('measured'), nq = countBasis('pending');
+  $('hero-lede').textContent = `${EV.claims.length} claims, each with its evidence and the command that reproduces it: ${nb} computed in this build, ${nc} checked by CI jobs, ${np} quoted from the paper, ${no} measured with open tools${nm ? `, ${nm} measured with Vivado` : ''}${nq ? `, ${nq} pending a measurement (the Vivado figures of this repository)` : ''}.`;
   return () => {
     const L = LIVE;
     const okWords = VSETS.filter((n) => L.sets[n].checks.every((c) => c.ok) && L.sets[n].match === 4).reduce((a, n) => a + EV.vectors.sets[n].words, 0);
@@ -480,7 +480,7 @@ function renderClaims() {
     }
     paintLive();
   };
-  const buttons = ['all', 'built', 'live', 'ci', 'paper', 'measured', 'pending'].filter((k) => k === 'all' || k === 'live' || countBasis(k) > 0).map((k) => {
+  const buttons = ['all', 'built', 'live', 'ci', 'paper', 'tools', 'measured', 'pending'].filter((k) => k === 'all' || k === 'live' || countBasis(k) > 0).map((k) => {
     const n = k === 'all' ? EV.claims.length : k === 'live' ? EV.claims.filter((c) => c.live).length : countBasis(k);
     const b = h('button', { class: 'btn', type: 'button', 'aria-pressed': String(k === 'all'), onclick: () => {
       cur = k;
@@ -995,16 +995,18 @@ function renderHardware() {
   const pend = (t) => h('span', { class: 'pending-ink', text: t || 'pending' });
   const rows = [
     [chip('paper'), `${hw.device}, ${hw.tool}`, hw.wl, t2.dsp, t2.lut, t2.ff, t2.msps, t2.power_mw, 'paper, Table 2'],
+    ...EV.experiments.fpga.map((r) => [chip('tools'), `${r.device}, Yosys and nextpnr; ${r.arch}, ${r.memory}`, r.w, r.dsp, r.lut, r.ff, `${fx(r.mhz_median, 1)} (${fx(r.mhz_min, 1)} … ${fx(r.mhz_max, 1)})`, '–', 'experiments/results']),
     FPGA ? [chip('measured'), `${FPGA.device}, ${FPGA.tool}; ${FPGA.config}`, FPGA.wl, FPGA.dsp, FPGA.lut, FPGA.ff, fx(FPGA.fmax_mhz, 0), FPGA.power_mw, 'artifact/data/fpga_measured.json']
          : [chip('pending'), `${hw.device}`, pend(), pend(), pend(), pend(), pend(), pend(), 'scripts/vivado_synth.tcl'],
   ];
   host.append(card({
-    title: 'Resources, throughput and power on the Artix-7 XC7A25T',
+    title: 'Resources, throughput and power on the Artix-7',
     sub: 'the proposed design at WL 14; the repository RTL takes one sample per clock, so its throughput in Msps equals its clock in MHz',
     fig: null,
     extra: h('div', {},
       tableEl({ head: ['Source', 'Device, tool', 'WL', 'DSP', 'LUT', 'FF', 'Throughput (Msps)', 'Power (mW)', 'File'], num: [2, 3, 4, 5, 6, 7], rows }),
       h('p', { class: 'note' }, h('b', { text: 'Quoted: ' }), `the first row is the paper’s Table 2; per its caption, ${hw.note}. Table 4 of the paper lists, for the proposed method, ${t4.additions} additions, ${t4.cordic_units} in its multiplication/CORDIC column, ${t4.m_b} M_B, ${t4.shifts} shifts and ${t4.muxes} MUX/DEMUX.`),
+      h('p', { class: 'note' }, h('b', { text: 'Open tools: ' }), 'cells counted by Yosys without the surroundings of the processor; clock from nextpnr with registers around it, median and range of five placements. ARCH = 1 is the default of the RTL: the memory has only the connections that the schedule uses. The paper reports fewer LUTs and a higher throughput for its own RTL, which is not part of this repository.'),
       h('p', { class: 'note' }, h('b', { text: FPGA ? 'Measured: ' : 'Pending: ' }), FPGA
         ? 'values read from the Vivado reports of this repository’s RTL.'
         : 'the synthesis flow is in the repository (scripts/vivado_synth.tcl: synthesis, place and route, utilisation, timing and power reports) and has not been run for these figures. The cells turn into measured values when artifact/data/fpga_measured.json (template: fpga_measured.template.json) is filled in and the page is rebuilt.')),
@@ -1012,6 +1014,19 @@ function renderHardware() {
 }
 
 /* ---- reproduce --------------------------------------------------------------------------- */
+function seg(label, options, cur, onChange) {
+  const btns = options.map(([v, t]) => h('button', { class: 'btn', type: 'button', 'aria-pressed': String(v === cur) }, t));
+  btns.forEach((b, i) => b.addEventListener('click', () => {
+    btns.forEach((x, j) => x.setAttribute('aria-pressed', String(j === i)));
+    onChange(options[i][0]);
+  }));
+  return h('span', { class: 'segline' }, h('span', { text: label }), h('span', { class: 'seg', role: 'group', 'aria-label': label }, btns));
+}
+function renderClock() {
+  const svg = $('flow-svg').querySelector('svg');
+  $('clock-body').replaceChildren(Player.mount(JSON.parse($('flow').textContent), svg, { h, seg, tipShow, tipHide }),
+    h('p', { class: 'note', text: 'The picture shows the 14-bit processor with the micro-rotations of Table 1. Values are in units of one grey level; Y is the output of the processor, 2√2 times the orthonormal DCT. With W = 8 and 10 every butterfly stage halves its result (safe scaling). A dotted edge in the table marks a word that is read in this clock; its place is free afterwards.' }));
+}
 function renderReproduce() {
   const host = $('reproduce-body');
   const cmds = [
@@ -1020,7 +1035,9 @@ function renderReproduce() {
     ['python3 scripts/report.py > docs/results.md', 'regenerate the results report (byte-identical to the committed file)'],
     ['python3 scripts/make_artifact.py --check', 'recompute every number of this page and compare with the committed data and page'],
     ['node artifact/tests/selfcheck.js', 'the JavaScript model, schedule checker and SHA-256 against the vectors, without a browser'],
-    ['make rtl hls matlab', 'Verilog (two adder styles), HLS C simulation (two header sets) and MATLAB/Octave against the same vectors'],
+    ['make rtl hls matlab', 'Verilog (compact and multi-port memory, two adder styles), HLS C simulation (two header sets) and MATLAB/Octave against the same vectors'],
+    ['make netlist', 'the vectors through the netlists that Yosys builds from the RTL'],
+    ['make experiments', 'exhaustive and random tests, synthesis and placement (Verilator, Yosys, nextpnr)'],
     ['vivado -mode batch -source scripts/vivado_synth.tcl', 'FPGA resources, timing and power (needs Vivado)'],
   ];
   const digestRows = [];
@@ -1083,6 +1100,7 @@ function setupTheme() {
 async function init() {
   setupTheme();
   const heroUpdate = renderHero();
+  renderClock();
   const paintClaims = renderClaims();
   const verify = renderVerify();
   renderAccuracy();

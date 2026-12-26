@@ -23,14 +23,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "python"))
+sys.path[:0] = [str(ROOT / "python"), str(ROOT / "scripts")]
 
 from dct8 import evidence  # noqa: E402
 
 ART = ROOT / "artifact"
 SRC = ART / "src"
 DATA = ART / "data"
-JS_FILES = ("sha256.js", "model.js", "sched.js", "app.js")
+JS_FILES = ("sha256.js", "model.js", "sched.js", "player.js", "app.js")
 ABS_TOL, REL_TOL = 2e-4, 1e-6
 
 
@@ -87,12 +87,17 @@ def assemble(ev: dict) -> str:
     html = (SRC / "template.html").read_text(encoding="utf-8")
     css = (SRC / "style.css").read_text(encoding="utf-8")
     js = "\n".join((SRC / f).read_text(encoding="utf-8") for f in JS_FILES)
+    from figs.shelf import page_data
+    from make_animations import BLOCKS
+    flow_svg, flow = page_data(BLOCKS)
     parts = {
         "/*{{CSS}}*/": css,
         "/*{{JS}}*/": js,
         "{{EVIDENCE_JSON}}": js_json(ev),
         "{{VECTORS_JSON}}": js_json(vector_files()),
         "{{FPGA_JSON}}": js_json(fpga_measured()),
+        "{{FLOW_SVG}}": flow_svg.strip(),
+        "{{FLOW_JSON}}": js_json(flow),
         "{{BUILD_ID}}": ev["meta"]["source"]["sha256"][:12],
     }
     for key, val in parts.items():

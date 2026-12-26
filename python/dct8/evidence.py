@@ -315,7 +315,7 @@ def cost_table() -> dict:
         c = cost.processor_cost(Config(8, 14, 3, (0, 0, 0), mode), sch)
         breakdown[mode] = {"adders": c.adders, "adder_bits": c.adder_bits,
                            "register_bits": c.register_bits, "memory_words": c.memory_words}
-    return {"basis": "operators counted from the RTL structure by dct8.cost, not synthesis",
+    return {"basis": "operators counted from the RTL structure (direct form, ARCH = 0) by dct8.cost, not synthesis",
             "rows": rows, "breakdown_w14": breakdown}
 
 
@@ -722,12 +722,31 @@ def cross_checks(acc1: dict, vec: dict, sch: dict, timing: dict, ovf: dict) -> l
 
 # ---------------------------------------------------------------------------------
 # the ledger of claims
+def experiments(root: Path) -> dict:
+    """Results of experiments/ that the page quotes.  They need Verilator, Yosys and nextpnr, so they are read here
+    and not computed again; python/tests/test_readme.py checks that they belong to the present RTL."""
+    load = lambda n: json.loads((root / "experiments" / "results" / f"{n}.json").read_text(encoding="utf-8"))      # noqa: E731
+    syn, pnr, exh, rnd = (load(n) for n in ("synthesis", "place_route", "rtl_exhaustive", "rtl_stress"))
+    row = lambda rs, arch: next(r for r in rs["rows"] if (r["design"], r["w"], r["mode"], r["arch"]) == ("8-point", 14, "table1", arch))      # noqa: E731
+    nets = [r for r in syn["rows"] if r["netlist_simulation"]]
+    fpga = []
+    for arch, name in (("compact", "ARCH = 1"), ("multi-port banks", "ARCH = 0")):
+        s, p = row(syn, arch), row(pnr, arch)
+        fpga.append({"arch": name, "memory": arch, "w": 14, "lut": s["lut"], "ff": s["ff"], "dsp": s["dsp"], "device": p["device"], "seeds": p["seeds"], "mhz_median": p["mhz_median"],
+                     "mhz_min": p["mhz_min"], "mhz_max": p["mhz_max"], "slices": p["slices"]})
+    return {"basis": "measured with open tools, stored in experiments/results", "rtl_sha256": syn["rtl_sha256"], "tools": {**syn["tools"], **pnr["tools"], **exh["tools"]}, "fpga": fpga,
+            "exhaustive": {"w": [r["w"] for r in exh["rows"]], "inputs": sum(r["inputs"] for r in exh["rows"]), "wrong": sum(r["wrong"] for r in exh["rows"])},
+            "random": {"words": sum(r["words"] for r in rnd["rows"]), "wrong": sum(r["wrong"] for r in rnd["rows"])},
+            "netlists": {"checked": len(nets), "vector_sets": len({r["vector_set"] for r in nets}), "failed": sum(r["netlist_simulation"] is False for r in syn["rows"])}}
+
+
 # ---------------------------------------------------------------------------------
 def claims(d: dict) -> list[dict]:
     """Every claim of the repository with the way it is established.
 
     ``basis``: built (computed in this build), ci (checked by a CI job on every push),
-    paper (quoted, not measured here), pending (needs a measurement that is not in the repo).
+    paper (quoted, not measured here), tools (measured with open tools, stored in experiments/results),
+    pending (needs a measurement that is not in the repo).
     ``live`` names the check the results page repeats in the browser with independent code.
     """
     a1, a2, al = d["accuracy_1d"], d["accuracy_2d"], d["paper_alignment"]
@@ -744,6 +763,9 @@ def claims(d: dict) -> list[dict]:
     comp = d["compression"]
     n_words = sum(s["words"] for s in vec["sets"].values())
     off = [o["offset_bits"] for m in cordic2.MODES for o in al["repo"][m]["equal_psnr"]]
+    ex = d["experiments"]
+    one, gen = ex["fpga"]
+    fine = not (ex["exhaustive"]["wrong"] or ex["random"]["wrong"] or ex["netlists"]["failed"])
     status = lambda *ids: "built" if all(ck[i]["ok"] for i in ids) else "failed"                       # noqa: E731
     return [
         {"id": "C1", "kind": "equivalence", "basis": status("vectors-functional", "vectors-cycle"),
@@ -817,8 +839,8 @@ def claims(d: dict) -> list[dict]:
                   f"{' and '.join(str(o['paper_wl']) for o in al['repo']['table1']['equal_psnr'])}).",
          "evidence": "paper Table 3; dct8.evidence.paper_alignment", "reproduce": "python scripts/make_artifact.py"},
         {"id": "C11", "kind": "cost", "basis": "built",
-         "claim": f"Zero multipliers; two-input adders at W = 14: {c14['table1']['adders']} (Table 1), "
-                  f"{c14['cordic2x']['adders']} (CORDIC-II). Counted from the RTL structure, not synthesised.",
+         "claim": f"Zero multipliers; two-input adders at W = 14 in the direct form (ARCH = 0): {c14['table1']['adders']} "
+                  f"(Table 1), {c14['cordic2x']['adders']} (CORDIC-II). Counted from the RTL structure, not synthesised.",
          "evidence": "dct8.cost.processor_cost", "reproduce": "python scripts/report.py"},
         {"id": "C12", "kind": "scalability", "basis": "built",
          "claim": "The 16-point extension (two 8-point processors and a CORDIC array with the paper's "
@@ -831,9 +853,23 @@ def claims(d: dict) -> list[dict]:
                   f"{hw['table2']['msps']} Msps, {hw['table2']['power_mw']} mW.",
          "evidence": "paper Table 2 and Table 4", "reproduce": "see C14"},
         {"id": "C14", "kind": "hardware", "basis": "pending",
-         "claim": "LUT, FF, maximum frequency and power of this repository's RTL on the same device.",
+         "claim": "LUT, FF, maximum frequency and power of this repository's RTL on the same device with Vivado.",
          "evidence": "scripts/vivado_synth.tcl, hls/run_hls.tcl",
          "reproduce": "vivado -mode batch -source scripts/vivado_synth.tcl"},
+        {"id": "C15", "kind": "hardware", "basis": "tools",
+         "claim": f"With open tools the 8-point processor at W = {one['w']} takes {one['lut']:,} LUT, {one['ff']} FF and "
+                  f"{one['dsp']} DSP (Yosys) and runs at {one['mhz_median']:.0f} MHz on an Artix-7 {one['device']} (nextpnr, median "
+                  f"of {one['seeds']} placements). With general multi-port memories (ARCH = 0) it takes {gen['lut']:,} LUT and "
+                  f"runs at {gen['mhz_median']:.0f} MHz.",
+         "evidence": "experiments/results/synthesis.json, place_route.json; docs/fpga.md",
+         "reproduce": "python3 experiments/run_all.py synthesis place_route"},
+        {"id": "C16", "kind": "equivalence", "basis": "tools" if fine else "failed",
+         "claim": f"Both forms of the RTL return the same words: the rotation units for all {ex['exhaustive']['inputs']:,} inputs "
+                  f"at W = {', '.join(map(str, ex['exhaustive']['w'][:-1]))} and {ex['exhaustive']['w'][-1]}, the processors for "
+                  f"{ex['random']['words']:,} words of random blocks with gaps, pauses and resets. {ex['netlists']['checked']} "
+                  f"synthesised netlists reproduce their vector sets.",
+         "evidence": "experiments/results/rtl_exhaustive.json, rtl_stress.json, synthesis.json",
+         "reproduce": "python3 experiments/run_all.py rtl_exhaustive rtl_stress synthesis"},
     ]
 
 
@@ -844,7 +880,7 @@ def collect(root: Path = ROOT, log=lambda s: None) -> dict:
     log("meta")
     d["meta"] = {
         "title": "Low-power hardware-efficient memory-based DCT processor",
-        "repository": "https://github.com/VKHS/memory-based-dct8",
+        "repository": "https://github.com/VKHS/Low-power-hardware-efficient-memory-based-DCT-processor",
         "source": source_digest(root),
         "environment": environment(),
         "commands": {"rebuild": "python scripts/make_artifact.py",
@@ -879,6 +915,7 @@ def collect(root: Path = ROOT, log=lambda s: None) -> dict:
     log("cross-checks")
     d["cross_checks"] = cross_checks(d["accuracy_1d"], d["vectors"], d["schedule"], d["io_timing"],
                                      d["overflow"])
+    d["experiments"] = experiments(root)
     d["claims"] = claims(d)
     return d
 

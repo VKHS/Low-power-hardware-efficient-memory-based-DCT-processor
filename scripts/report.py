@@ -83,7 +83,7 @@ def main() -> None:
     print("|---|---|---|---|---|")
     for n, vals in table:
         print(f"| {n} | " + " | ".join(f"{v:.2f}" for v in vals) + " |")
-    print("\n## Architecture-level cost (from the RTL structure, not synthesis)\n")
+    print("\n## Architecture-level cost (from the RTL structure of the direct form, `ARCH = 0`, not synthesis)\n")
     sch = schedule.build()
     print("| configuration | adders | adder bits | rounding increments | register bits | memory words | "
           "multipliers |")
