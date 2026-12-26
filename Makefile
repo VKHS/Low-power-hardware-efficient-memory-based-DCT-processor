@@ -2,7 +2,7 @@
 PY ?= python3
 export PYTHONPATH := $(CURDIR)/python
 
-.PHONY: all test smoke python rtl lint netlist hls matlab demo experiments experiments-quick emit vectors figures animations films hero report artifact artifact-check check clean
+.PHONY: all test smoke python rtl lint netlist hls matlab demo experiments experiments-quick emit vectors figures animations films hero models models-check report artifact artifact-check check clean
 
 all: test
 
@@ -57,6 +57,12 @@ films:                 ## the same as MP4 and GIF (rsvg-convert, ffmpeg; about f
 
 hero:                  ## animations/05_photograph (Icarus Verilog) and the preview card figures/social_preview.png
 	$(PY) scripts/make_hero.py
+
+models:                ## ONNX graphs and the HDF5 file (models/)
+	$(PY) scripts/make_models.py
+
+models-check:          ## the model files equal a rebuild; every vector set through the graphs
+	$(PY) scripts/make_models.py --check
 
 report:                ## the generated chapters in docs/: results, clock_by_clock, fpga
 	$(PY) scripts/report.py > docs/results.md

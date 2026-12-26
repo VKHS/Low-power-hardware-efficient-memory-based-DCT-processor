@@ -98,6 +98,20 @@ jobs:
       - name: Self-checking demos
         run: python demo/run_all.py
 
+  models:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e "python[test,models]"
+      - name: ONNX graphs, HDF5 file and index equal a rebuild; every vector set through the graphs
+        run: python scripts/make_models.py --check
+      - name: Tests of the model files, with controls that must fail
+        run: pytest -q python/tests/test_models.py
+
   hls-csim:
     runs-on: ubuntu-24.04
     steps:

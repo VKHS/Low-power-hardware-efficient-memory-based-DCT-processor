@@ -1,0 +1,917 @@
+dct82.0.02¢Bit-accurate 8-point memory-based DCT processor, micro-rotations of Table 1. Every word equals that of the Verilog. B_IN=8 W=10 G=3 SS=111 table1 (H=0, F=2, E=-1):ôO
+&
+xx64input/int64"Cast*	
+to 
+.
+x64
+c0v1
+input/x0_1"Gather*
+axis 
+
+v1
+c4v2input/shl2_2"Mul
+.
+x64
+c1v3
+input/x1_3"Gather*
+axis 
+
+v3
+c4v4input/shl2_4"Mul
+.
+x64
+c2v5
+input/x2_5"Gather*
+axis 
+
+v5
+c4v6input/shl2_6"Mul
+.
+x64
+c3v7
+input/x3_7"Gather*
+axis 
+
+v7
+c4v8input/shl2_8"Mul
+.
+x64
+c4v9
+input/x4_9"Gather*
+axis 
+!
+v9
+c4v10input/shl2_10"Mul
+0
+x64
+c5v11input/x5_11"Gather*
+axis 
+"
+v11
+c4v12input/shl2_12"Mul
+0
+x64
+c6v13input/x6_13"Gather*
+axis 
+"
+v13
+c4v14input/shl2_14"Mul
+0
+x64
+c7v15input/x7_15"Gather*
+axis 
+"
+v15
+c4v16input/shl2_16"Mul
+
+v2
+v4v17	S0/add_17"Add
+"
+v17v18
+S0/rno1_18"rno1:dct8
+&
+v18v19S0/wrap10_19"wrap10:dct8
+
+v2
+v4v20	S0/sub_20"Sub
+"
+v20v21
+S0/rno1_21"rno1:dct8
+&
+v21v22S0/wrap10_22"wrap10:dct8
+
+v6
+v8v23	S1/add_23"Add
+"
+v23v24
+S1/rno1_24"rno1:dct8
+&
+v24v25S1/wrap10_25"wrap10:dct8
+
+v6
+v8v26	S1/sub_26"Sub
+"
+v26v27
+S1/rno1_27"rno1:dct8
+&
+v27v28S1/wrap10_28"wrap10:dct8
+
+v10
+v12v29	S2/add_29"Add
+"
+v29v30
+S2/rno1_30"rno1:dct8
+&
+v30v31S2/wrap10_31"wrap10:dct8
+
+v10
+v12v32	S2/sub_32"Sub
+"
+v32v33
+S2/rno1_33"rno1:dct8
+&
+v33v34S2/wrap10_34"wrap10:dct8
+
+v14
+v16v35	S3/add_35"Add
+"
+v35v36
+S3/rno1_36"rno1:dct8
+&
+v36v37S3/wrap10_37"wrap10:dct8
+
+v14
+v16v38	S3/sub_38"Sub
+"
+v38v39
+S3/rno1_39"rno1:dct8
+&
+v39v40S3/wrap10_40"wrap10:dct8
+
+v19
+v25v41	T0/add_41"Add
+"
+v41v42
+T0/rno1_42"rno1:dct8
+&
+v42v43T0/wrap10_43"wrap10:dct8
+
+v19
+v25v44	T0/sub_44"Sub
+"
+v44v45
+T0/rno1_45"rno1:dct8
+&
+v45v46T0/wrap10_46"wrap10:dct8
+
+v31
+v37v47	T1/add_47"Add
+"
+v47v48
+T1/rno1_48"rno1:dct8
+&
+v48v49T1/wrap10_49"wrap10:dct8
+
+v31
+v37v50	T1/sub_50"Sub
+"
+v50v51
+T1/rno1_51"rno1:dct8
+&
+v51v52T1/wrap10_52"wrap10:dct8
+
+v22
+v28v53	T2/add_53"Add
+"
+v53v54
+T2/rno1_54"rno1:dct8
+&
+v54v55T2/wrap10_55"wrap10:dct8
+
+v22
+v28v56	T2/sub_56"Sub
+"
+v56v57
+T2/rno1_57"rno1:dct8
+&
+v57v58T2/wrap10_58"wrap10:dct8
+
+v34
+v40v59	T3/add_59"Add
+"
+v59v60
+T3/rno1_60"rno1:dct8
+&
+v60v61T3/wrap10_61"wrap10:dct8
+
+v34
+v40v62	T3/sub_62"Sub
+"
+v62v63
+T3/rno1_63"rno1:dct8
+&
+v63v64T3/wrap10_64"wrap10:dct8
+
+v43
+v49v65	U0/add_65"Add
+"
+v65v66
+U0/rno1_66"rno1:dct8
+&
+v66v67U0/wrap10_67"wrap10:dct8
+
+v43
+v49v68	U0/sub_68"Sub
+"
+v68v69
+U0/rno1_69"rno1:dct8
+&
+v69v70U0/wrap10_70"wrap10:dct8
+
+v46
+v52v71	U1/add_71"Add
+"
+v71v72
+U1/rno1_72"rno1:dct8
+&
+v72v73U1/wrap10_73"wrap10:dct8
+
+v46
+v52v74	U1/sub_74"Sub
+"
+v74v75
+U1/rno1_75"rno1:dct8
+&
+v75v76U1/wrap10_76"wrap10:dct8
+
+v58
+v64v77	U2/add_77"Add
+"
+v77v78
+U2/rno1_78"rno1:dct8
+&
+v78v79U2/wrap10_79"wrap10:dct8
+
+v58
+v64v80	U2/sub_80"Sub
+"
+v80v81
+U2/rno1_81"rno1:dct8
+&
+v81v82U2/wrap10_82"wrap10:dct8
+
+v55
+v61v83	U3/add_83"Add
+"
+v83v84
+U3/rno1_84"rno1:dct8
+&
+v84v85U3/wrap10_85"wrap10:dct8
+
+v55
+v61v86	U3/sub_86"Sub
+"
+v86v87
+U3/rno1_87"rno1:dct8
+&
+v87v88U3/wrap10_88"wrap10:dct8
+
+v73
+c8v89
+V0/shl3_89"Mul
+
+v70
+c8v90
+V0/shl3_90"Mul
+#
+v89
+c50v91V0/times50_91"Mul
+#
+v90
+c21v92V0/times21_92"Mul
+
+v91
+v92v93	V0/sub_93"Sub
+#
+v89
+c21v94V0/times21_94"Mul
+#
+v90
+c50v95V0/times50_95"Mul
+
+v94
+v95v96	V0/add_96"Add
+"
+v93v97
+V0/rnd6_97"rnd6:dct8
+"
+v93v98
+V0/rnd8_98"rnd8:dct8
+
+v97
+v98v99	V0/add_99"Add
+&
+v93v100V0/rnd10_100"rnd10:dct8
+
+v100v101
+V0/neg_101"Neg
+"
+v99
+v101v102
+V0/add_102"Add
+&
+v93v103V0/rnd13_103"rnd13:dct8
+
+v103v104
+V0/neg_104"Neg
+#
+v102
+v104v105
+V0/add_105"Add
+%
+v105v106V0/rne3_106"rne3:dct8
+$
+v96v107V0/rnd6_107"rnd6:dct8
+$
+v96v108V0/rnd8_108"rnd8:dct8
+#
+v107
+v108v109
+V0/add_109"Add
+&
+v96v110V0/rnd10_110"rnd10:dct8
+
+v110v111
+V0/neg_111"Neg
+#
+v109
+v111v112
+V0/add_112"Add
+&
+v96v113V0/rnd13_113"rnd13:dct8
+
+v113v114
+V0/neg_114"Neg
+#
+v112
+v114v115
+V0/add_115"Add
+%
+v115v116V0/rne3_116"rne3:dct8
+)
+v106v117V0/wrap10_117"wrap10:dct8
+)
+v116v118V0/wrap10_118"wrap10:dct8
+!
+v85
+c8v119V1/shl3_119"Mul
+!
+v82
+c8v120V1/shl3_120"Mul
+&
+v119
+c50v121V1/times50_121"Mul
+&
+v120
+c21v122V1/times21_122"Mul
+#
+v121
+v122v123
+V1/sub_123"Sub
+&
+v119
+c21v124V1/times21_124"Mul
+&
+v120
+c50v125V1/times50_125"Mul
+#
+v124
+v125v126
+V1/add_126"Add
+%
+v123v127V1/rnd6_127"rnd6:dct8
+%
+v123v128V1/rnd8_128"rnd8:dct8
+#
+v127
+v128v129
+V1/add_129"Add
+'
+v123v130V1/rnd10_130"rnd10:dct8
+
+v130v131
+V1/neg_131"Neg
+#
+v129
+v131v132
+V1/add_132"Add
+'
+v123v133V1/rnd13_133"rnd13:dct8
+
+v133v134
+V1/neg_134"Neg
+#
+v132
+v134v135
+V1/add_135"Add
+%
+v135v136V1/rne3_136"rne3:dct8
+%
+v126v137V1/rnd6_137"rnd6:dct8
+%
+v126v138V1/rnd8_138"rnd8:dct8
+#
+v137
+v138v139
+V1/add_139"Add
+'
+v126v140V1/rnd10_140"rnd10:dct8
+
+v140v141
+V1/neg_141"Neg
+#
+v139
+v141v142
+V1/add_142"Add
+'
+v126v143V1/rnd13_143"rnd13:dct8
+
+v143v144
+V1/neg_144"Neg
+#
+v142
+v144v145
+V1/add_145"Add
+%
+v145v146V1/rne3_146"rne3:dct8
+)
+v136v147V1/wrap10_147"wrap10:dct8
+)
+v146v148V1/wrap10_148"wrap10:dct8
+"
+v147
+c8v149W1/shl3_149"Mul
+"
+v118
+c8v150W1/shl3_150"Mul
+&
+v149
+c10v151W1/times10_151"Mul
+$
+v150
+c2v152W1/times2_152"Mul
+#
+v151
+v152v153
+W1/sub_153"Sub
+$
+v149
+c2v154W1/times2_154"Mul
+&
+v150
+c10v155W1/times10_155"Mul
+#
+v154
+v155v156
+W1/add_156"Add
+%
+v153v157W1/rnd3_157"rnd3:dct8
+%
+v153v158W1/rnd5_158"rnd5:dct8
+
+v158v159
+W1/neg_159"Neg
+#
+v157
+v159v160
+W1/add_160"Add
+%
+v153v161W1/rnd8_161"rnd8:dct8
+#
+v160
+v161v162
+W1/add_162"Add
+'
+v153v163W1/rnd11_163"rnd11:dct8
+#
+v162
+v163v164
+W1/add_164"Add
+%
+v164v165W1/rne3_165"rne3:dct8
+%
+v156v166W1/rnd3_166"rnd3:dct8
+%
+v156v167W1/rnd5_167"rnd5:dct8
+
+v167v168
+W1/neg_168"Neg
+#
+v166
+v168v169
+W1/add_169"Add
+%
+v156v170W1/rnd8_170"rnd8:dct8
+#
+v169
+v170v171
+W1/add_171"Add
+'
+v156v172W1/rnd11_172"rnd11:dct8
+#
+v171
+v172v173
+W1/add_173"Add
+%
+v173v174W1/rne3_174"rne3:dct8
+)
+v165v175W1/wrap10_175"wrap10:dct8
+)
+v174v176W1/wrap10_176"wrap10:dct8
+!
+v88
+c8v177W2/shl3_177"Mul
+!
+v76
+c8v178W2/shl3_178"Mul
+&
+v177
+c50v179W2/times50_179"Mul
+&
+v178
+c21v180W2/times21_180"Mul
+#
+v179
+v180v181
+W2/sub_181"Sub
+&
+v177
+c21v182W2/times21_182"Mul
+&
+v178
+c50v183W2/times50_183"Mul
+#
+v182
+v183v184
+W2/add_184"Add
+%
+v181v185W2/rnd6_185"rnd6:dct8
+%
+v181v186W2/rnd8_186"rnd8:dct8
+#
+v185
+v186v187
+W2/add_187"Add
+'
+v181v188W2/rnd10_188"rnd10:dct8
+
+v188v189
+W2/neg_189"Neg
+#
+v187
+v189v190
+W2/add_190"Add
+'
+v181v191W2/rnd13_191"rnd13:dct8
+
+v191v192
+W2/neg_192"Neg
+#
+v190
+v192v193
+W2/add_193"Add
+%
+v193v194W2/rne3_194"rne3:dct8
+%
+v184v195W2/rnd6_195"rnd6:dct8
+%
+v184v196W2/rnd8_196"rnd8:dct8
+#
+v195
+v196v197
+W2/add_197"Add
+'
+v184v198W2/rnd10_198"rnd10:dct8
+
+v198v199
+W2/neg_199"Neg
+#
+v197
+v199v200
+W2/add_200"Add
+'
+v184v201W2/rnd13_201"rnd13:dct8
+
+v201v202
+W2/neg_202"Neg
+#
+v200
+v202v203
+W2/add_203"Add
+%
+v203v204W2/rne3_204"rne3:dct8
+)
+v194v205W2/wrap10_205"wrap10:dct8
+)
+v204v206W2/wrap10_206"wrap10:dct8
+"
+v148
+c8v207W3/shl3_207"Mul
+"
+v117
+c8v208W3/shl3_208"Mul
+&
+v207
+c50v209W3/times50_209"Mul
+&
+v208
+c33v210W3/times33_210"Mul
+#
+v209
+v210v211
+W3/sub_211"Sub
+&
+v207
+c33v212W3/times33_212"Mul
+&
+v208
+c50v213W3/times50_213"Mul
+#
+v212
+v213v214
+W3/add_214"Add
+%
+v211v215W3/rnd6_215"rnd6:dct8
+'
+v211v216W3/rnd10_216"rnd10:dct8
+#
+v215
+v216v217
+W3/add_217"Add
+'
+v211v218W3/rnd13_218"rnd13:dct8
+#
+v217
+v218v219
+W3/add_219"Add
+'
+v211v220W3/rnd15_220"rnd15:dct8
+
+v220v221
+W3/neg_221"Neg
+#
+v219
+v221v222
+W3/add_222"Add
+%
+v222v223W3/rne3_223"rne3:dct8
+%
+v214v224W3/rnd6_224"rnd6:dct8
+'
+v214v225W3/rnd10_225"rnd10:dct8
+#
+v224
+v225v226
+W3/add_226"Add
+'
+v214v227W3/rnd13_227"rnd13:dct8
+#
+v226
+v227v228
+W3/add_228"Add
+'
+v214v229W3/rnd15_229"rnd15:dct8
+
+v229v230
+W3/neg_230"Neg
+#
+v228
+v230v231
+W3/add_231"Add
+%
+v231v232W3/rne3_232"rne3:dct8
+)
+v223v233W3/wrap10_233"wrap10:dct8
+)
+v232v234W3/wrap10_234"wrap10:dct8
+.
+v67
+shape_1v235output/Y0_235"	Unsqueeze
+/
+v176
+shape_1v236output/Y1_236"	Unsqueeze
+/
+v206
+shape_1v237output/Y2_237"	Unsqueeze
+/
+v234
+shape_1v238output/Y3_238"	Unsqueeze
+.
+v79
+shape_1v239output/Y4_239"	Unsqueeze
+/
+v233
+shape_1v240output/Y5_240"	Unsqueeze
+/
+v205
+shape_1v241output/Y6_241"	Unsqueeze
+/
+v175
+shape_1v242output/Y7_242"	Unsqueeze
+]
+v235
+v236
+v237
+v238
+v239
+v240
+v241
+v242v243output/words_243"Concat*
+axis 
+.
+v243v244output/real_244"Cast*	
+to 
+*
+v244
+scalev245output/scale_245"Mul
+/
+v243v246output/int32_246"Cast*	
+to 
+%
+v246wordsoutput/words"Identity
+!
+v245dct
+output/dct"Identitydct8_t1_w10ss*Bc0J        *Bc1J       *Bc10J
+       *Bc2J       *Bc21J       *Bc3J       *Bc33J!       *Bc4J       *Bc5J       *Bc50J2       *Bc6J       *Bc7J       *Bc8J       *BscaleJÌ;fž æ?*Bshape_1J       R¢Bit-accurate 8-point memory-based DCT processor, micro-rotations of Table 1. Every word equals that of the Verilog. B_IN=8 W=10 G=3 SS=111 table1 (H=0, F=2, E=-1)ZF
+x
+
+blocks
++samples x0 ... x7 of a block, signed 8 bitsbb
+words
+
+blocks
+CY0 ... Y7, 10-bit words of the output, 2 sqrt(2) 2^-1 times the DCTbH
+dct
+
+blocks
++the same in units of the orthonormal DCT-IIB
+ B
+dct8r]
+
+repositoryOhttps://github.com/VKHS/Low-power-hardware-efficient-memory-based-DCT-processorr!
+doi10.1007/s11554-022-01243-xr
+licenseMITr
+
+vector_setdct8_t1_w10ssr'
+	rotationsmicro-rotations of Table 1r
+latency_clocks16r	
+B_IN8r
+W10r
+G3r
+SS11r
+SS21r
+SS31r
+MR_MODE0Ê¨
+rnd10"z*y:*half"Constant*
+value*J        :
+z
+halfa"Add:*mask"Constant*
+value*Jÿ       :*size"Constant*
+value*J        :
+a
+maskr"
+BitwiseAnd:
+a
+rm"Sub:
+m
+sizey"DivB9round half up, shift right by 10: floor((z + 2^9) / 2^10)J
+ Rdct8Ê©
+rnd11"z*y:*half"Constant*
+value*J        :
+z
+halfa"Add:*mask"Constant*
+value*Jÿ       :*size"Constant*
+value*J        :
+a
+maskr"
+BitwiseAnd:
+a
+rm"Sub:
+m
+sizey"DivB:round half up, shift right by 11: floor((z + 2^10) / 2^11)J
+ Rdct8Ê©
+rnd13"z*y:*half"Constant*
+value*J        :
+z
+halfa"Add:*mask"Constant*
+value*Jÿ       :*size"Constant*
+value*J         :
+a
+maskr"
+BitwiseAnd:
+a
+rm"Sub:
+m
+sizey"DivB:round half up, shift right by 13: floor((z + 2^12) / 2^13)J
+ Rdct8Ê©
+rnd15"z*y:*half"Constant*
+value*J @       :
+z
+halfa"Add:*mask"Constant*
+value*Jÿ       :*size"Constant*
+value*J €       :
+a
+maskr"
+BitwiseAnd:
+a
+rm"Sub:
+m
+sizey"DivB:round half up, shift right by 15: floor((z + 2^14) / 2^15)J
+ Rdct8Ê¥
+rnd3"z*y:*half"Constant*
+value*J        :
+z
+halfa"Add:*mask"Constant*
+value*J        :*size"Constant*
+value*J        :
+a
+maskr"
+BitwiseAnd:
+a
+rm"Sub:
+m
+sizey"DivB7round half up, shift right by 3: floor((z + 2^2) / 2^3)J
+ Rdct8Ê¥
+rnd5"z*y:*half"Constant*
+value*J        :
+z
+halfa"Add:*mask"Constant*
+value*J        :*size"Constant*
+value*J         :
+a
+maskr"
+BitwiseAnd:
+a
+rm"Sub:
+m
+sizey"DivB7round half up, shift right by 5: floor((z + 2^4) / 2^5)J
+ Rdct8Ê¥
+rnd6"z*y:*half"Constant*
+value*J         :
+z
+halfa"Add:*mask"Constant*
+value*J?        :*size"Constant*
+value*J@        :
+a
+maskr"
+BitwiseAnd:
+a
+rm"Sub:
+m
+sizey"DivB7round half up, shift right by 6: floor((z + 2^5) / 2^6)J
+ Rdct8Ê¥
+rnd8"z*y:*half"Constant*
+value*J€        :
+z
+halfa"Add:*mask"Constant*
+value*Jÿ        :*size"Constant*
+value*J        :
+a
+maskr"
+BitwiseAnd:
+a
+rm"Sub:
+m
+sizey"DivB7round half up, shift right by 8: floor((z + 2^7) / 2^8)J
+ Rdct8Êú
+rne3"z*y:+below"Constant*
+value*J        :)bit"Constant*
+value*J        :*zero"Constant*
+value*J         :)one"Constant*
+value*J        :
+z
+bitb"
+BitwiseAnd:
+b
+zeroeven"Equal:
+even
+zero
+oneodd"Where:
+z
+belowa0"Add:
+a0
+odda"Add:*mask"Constant*
+value*J        :*size"Constant*
+value*J        :
+a
+maskr"
+BitwiseAnd:
+a
+rm"Sub:
+m
+sizey"DivB$round half to even, shift right by 3J
+ Rdct8Êø
+rno1"z*y:)one"Constant*
+value*J        :)two"Constant*
+value*J        :
+z
+oner"
+BitwiseAnd:
+z
+rm"Sub:
+m
+twoq"Div:
+q
+ry"	BitwiseOrB7von Neumann rounding, shift right by 1: (z >> 1) | z[0]J
+ Rdct8Êñ
+wrap10"z*y:*half"Constant*
+value*J        :*mask"Constant*
+value*Jÿ       :
+z
+halfa"Add:
+a
+maskb"
+BitwiseAnd:
+b
+halfy"SubB=two's complement wrap to 10 bits, a register of the processorJ
+ Rdct8

@@ -6,7 +6,7 @@
 
 **A discrete cosine transform in hardware with two butterflies, one CORDIC unit and 19 words of memory. One sample enters and one
 coefficient leaves in every clock, without a multiplier and without a DSP block.** Synthesizable Verilog for 8 points and for
-8 × 8 blocks, with Python, MATLAB and HLS C++ models that return the same words bit for bit. It follows the processor of
+8 × 8 blocks, with Python, MATLAB, HLS C++ and [ONNX](models/README.md) models that return the same words bit for bit. It follows the processor of
 [the paper of the same name](https://doi.org/10.1007/s11554-022-01243-x) by A. Khalili Sadaghiani and B. Forouzandeh
 (*Journal of Real-Time Image Processing*, 2022).
 
@@ -88,6 +88,7 @@ dct8_approx(x, cfg)   # [53.74, -14.19, 40.00, -36.64, -101.82, 45.56, 142.66, -
 | `make experiments` | exhaustive and random tests, synthesis, placement (Verilator, Yosys, nextpnr) |
 | `make animations` · `make films` | the animated drawings; MP4 and GIF as well |
 | `make figures` · `make report` · `make artifact` | figures, chapters, results page |
+| `make models` | [ONNX graphs and an HDF5 file](models/README.md) with the schedule, the memory contents and all vectors |
 
 How to put the processor into your own design: [template and rules](docs/fpga.md#8-use-it-in-your-design).
 
@@ -130,7 +131,7 @@ With 10, 6, 3 or 1 of 64 coefficients kept, the pictures are within 0.002 dB of 
 | random blocks with gaps, pauses and resets, both architectures side by side | 196,860,790 words | 0 |
 | nine sets of vectors in simulation, and again on the synthesised netlists | 22,000 words each time | 0 |
 
-Python, Verilog, HLS C++ and MATLAB return the same words for the [nine sets of vectors](vectors/README.md): extreme values, impulses, image
+Python, Verilog, HLS C++, MATLAB and ONNX return the same words for the [nine sets of vectors](vectors/README.md): extreme values, impulses, image
 rows, random data and gaps between blocks, for word lengths from 8 to 16 bits. The test benches also check the latency, the order and
 the flags. The netlists run the same vectors, because a circuit can be wrong after synthesis although its simulation was right. CI
 runs the vectors and short versions of the large tests on every push.
@@ -161,6 +162,7 @@ runs the vectors and short versions of the large tests on every push.
 ├── python/dct8/            bit-accurate and cycle-accurate models, schedule, trace, generators
 ├── python/tests/           pytest suite
 ├── vectors/                golden vectors and the schedule
+├── models/                 the processor as ONNX graphs and as an HDF5 file, with an index
 ├── experiments/            exhaustive and random tests, synthesis, placement, with stored results
 ├── artifact/               results page with its data, sources and checks
 └── scripts/                runners, reports, figures, films, Vivado script

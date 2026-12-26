@@ -1,0 +1,1245 @@
+dct82.0.02—Bit-accurate 8-point memory-based DCT processor, CORDIC-II unit. Every word equals that of the Verilog. B_IN=8 W=14 G=3 SS=000 cordic2x (H=3, F=3, E=3):Òn
+&
+xx64input/int64"Cast*	
+to 
+.
+x64
+c0v1
+input/x0_1"Gather*
+axis 
+
+v1
+c8v2input/shl3_2"Mul
+.
+x64
+c1v3
+input/x1_3"Gather*
+axis 
+
+v3
+c8v4input/shl3_4"Mul
+.
+x64
+c2v5
+input/x2_5"Gather*
+axis 
+
+v5
+c8v6input/shl3_6"Mul
+.
+x64
+c3v7
+input/x3_7"Gather*
+axis 
+
+v7
+c8v8input/shl3_8"Mul
+.
+x64
+c4v9
+input/x4_9"Gather*
+axis 
+!
+v9
+c8v10input/shl3_10"Mul
+0
+x64
+c5v11input/x5_11"Gather*
+axis 
+"
+v11
+c8v12input/shl3_12"Mul
+0
+x64
+c6v13input/x6_13"Gather*
+axis 
+"
+v13
+c8v14input/shl3_14"Mul
+0
+x64
+c7v15input/x7_15"Gather*
+axis 
+"
+v15
+c8v16input/shl3_16"Mul
+
+v2
+v4v17	S0/add_17"Add
+&
+v17v18S0/wrap14_18"wrap14:dct8
+
+v2
+v4v19	S0/sub_19"Sub
+&
+v19v20S0/wrap14_20"wrap14:dct8
+
+v6
+v8v21	S1/add_21"Add
+&
+v21v22S1/wrap14_22"wrap14:dct8
+
+v6
+v8v23	S1/sub_23"Sub
+&
+v23v24S1/wrap14_24"wrap14:dct8
+
+v10
+v12v25	S2/add_25"Add
+&
+v25v26S2/wrap14_26"wrap14:dct8
+
+v10
+v12v27	S2/sub_27"Sub
+&
+v27v28S2/wrap14_28"wrap14:dct8
+
+v14
+v16v29	S3/add_29"Add
+&
+v29v30S3/wrap14_30"wrap14:dct8
+
+v14
+v16v31	S3/sub_31"Sub
+&
+v31v32S3/wrap14_32"wrap14:dct8
+
+v18
+v22v33	T0/add_33"Add
+&
+v33v34T0/wrap14_34"wrap14:dct8
+
+v18
+v22v35	T0/sub_35"Sub
+&
+v35v36T0/wrap14_36"wrap14:dct8
+
+v26
+v30v37	T1/add_37"Add
+&
+v37v38T1/wrap14_38"wrap14:dct8
+
+v26
+v30v39	T1/sub_39"Sub
+&
+v39v40T1/wrap14_40"wrap14:dct8
+
+v20
+v24v41	T2/add_41"Add
+&
+v41v42T2/wrap14_42"wrap14:dct8
+
+v20
+v24v43	T2/sub_43"Sub
+&
+v43v44T2/wrap14_44"wrap14:dct8
+
+v28
+v32v45	T3/add_45"Add
+&
+v45v46T3/wrap14_46"wrap14:dct8
+
+v28
+v32v47	T3/sub_47"Sub
+&
+v47v48T3/wrap14_48"wrap14:dct8
+
+v34
+v38v49	U0/add_49"Add
+&
+v49v50U0/wrap14_50"wrap14:dct8
+
+v34
+v38v51	U0/sub_51"Sub
+&
+v51v52U0/wrap14_52"wrap14:dct8
+
+v36
+v40v53	U1/add_53"Add
+&
+v53v54U1/wrap14_54"wrap14:dct8
+
+v36
+v40v55	U1/sub_55"Sub
+&
+v55v56U1/wrap14_56"wrap14:dct8
+
+v44
+v48v57	U2/add_57"Add
+&
+v57v58U2/wrap14_58"wrap14:dct8
+
+v44
+v48v59	U2/sub_59"Sub
+&
+v59v60U2/wrap14_60"wrap14:dct8
+
+v42
+v46v61	U3/add_61"Add
+&
+v61v62U3/wrap14_62"wrap14:dct8
+
+v42
+v46v63	U3/sub_63"Sub
+&
+v63v64U3/wrap14_64"wrap14:dct8
+
+v54
+c8v65
+V0/shl3_65"Mul
+
+v52
+c8v66
+V0/shl3_66"Mul
+!
+v65
+c7v67V0/times7_67"Mul
+
+v67
+v66v68	V0/sub_68"Sub
+"
+v68v69
+V0/rnd3_69"rnd3:dct8
+!
+v66
+c7v70V0/times7_70"Mul
+
+v65
+v70v71	V0/add_71"Add
+"
+v71v72
+V0/rnd3_72"rnd3:dct8
+"
+v69v73
+V0/rnd6_73"rnd6:dct8
+
+v69
+v73v74	V0/sub_74"Sub
+"
+v72v75
+V0/rnd2_75"rnd2:dct8
+
+v74
+v75v76	V0/sub_76"Sub
+"
+v72v77
+V0/rnd6_77"rnd6:dct8
+
+v72
+v77v78	V0/sub_78"Sub
+"
+v69v79
+V0/rnd2_79"rnd2:dct8
+
+v78
+v79v80	V0/add_80"Add
+$
+v76v81V0/rnd10_81"rnd10:dct8
+
+v76
+v81v82	V0/add_82"Add
+$
+v80v83V0/rnd10_83"rnd10:dct8
+
+v80
+v83v84	V0/add_84"Add
+"
+v84v85
+V0/rnd7_85"rnd7:dct8
+!
+v85
+c0v86V0/times0_86"Mul
+
+v82
+v86v87	V0/sub_87"Sub
+"
+v84v88
+V0/rnd9_88"rnd9:dct8
+
+v87
+v88v89	V0/sub_89"Sub
+"
+v82v90
+V0/rnd7_90"rnd7:dct8
+!
+v90
+c0v91V0/times0_91"Mul
+
+v84
+v91v92	V0/add_92"Add
+"
+v82v93
+V0/rnd9_93"rnd9:dct8
+
+v92
+v93v94	V0/add_94"Add
+"
+v89v95
+V0/rnd3_95"rnd3:dct8
+
+v89
+v95v96	V0/add_96"Add
+"
+v89v97
+V0/rnd6_97"rnd6:dct8
+
+v97v98	V0/neg_98"Neg
+
+v96
+v98v99	V0/add_99"Add
+$
+v89v100V0/rnd8_100"rnd8:dct8
+"
+v99
+v100v101
+V0/add_101"Add
+&
+v89v102V0/rnd11_102"rnd11:dct8
+
+v102v103
+V0/neg_103"Neg
+#
+v101
+v103v104
+V0/add_104"Add
+%
+v104v105V0/rne3_105"rne3:dct8
+$
+v94v106V0/rnd3_106"rnd3:dct8
+"
+v94
+v106v107
+V0/add_107"Add
+$
+v94v108V0/rnd6_108"rnd6:dct8
+
+v108v109
+V0/neg_109"Neg
+#
+v107
+v109v110
+V0/add_110"Add
+$
+v94v111V0/rnd8_111"rnd8:dct8
+#
+v110
+v111v112
+V0/add_112"Add
+&
+v94v113V0/rnd11_113"rnd11:dct8
+
+v113v114
+V0/neg_114"Neg
+#
+v112
+v114v115
+V0/add_115"Add
+%
+v115v116V0/rne3_116"rne3:dct8
+)
+v105v117V0/wrap14_117"wrap14:dct8
+)
+v116v118V0/wrap14_118"wrap14:dct8
+!
+v62
+c8v119V1/shl3_119"Mul
+!
+v60
+c8v120V1/shl3_120"Mul
+$
+v119
+c7v121V1/times7_121"Mul
+#
+v121
+v120v122
+V1/sub_122"Sub
+%
+v122v123V1/rnd3_123"rnd3:dct8
+$
+v120
+c7v124V1/times7_124"Mul
+#
+v119
+v124v125
+V1/add_125"Add
+%
+v125v126V1/rnd3_126"rnd3:dct8
+%
+v123v127V1/rnd6_127"rnd6:dct8
+#
+v123
+v127v128
+V1/sub_128"Sub
+%
+v126v129V1/rnd2_129"rnd2:dct8
+#
+v128
+v129v130
+V1/sub_130"Sub
+%
+v126v131V1/rnd6_131"rnd6:dct8
+#
+v126
+v131v132
+V1/sub_132"Sub
+%
+v123v133V1/rnd2_133"rnd2:dct8
+#
+v132
+v133v134
+V1/add_134"Add
+'
+v130v135V1/rnd10_135"rnd10:dct8
+#
+v130
+v135v136
+V1/add_136"Add
+'
+v134v137V1/rnd10_137"rnd10:dct8
+#
+v134
+v137v138
+V1/add_138"Add
+%
+v138v139V1/rnd7_139"rnd7:dct8
+$
+v139
+c0v140V1/times0_140"Mul
+#
+v136
+v140v141
+V1/sub_141"Sub
+%
+v138v142V1/rnd9_142"rnd9:dct8
+#
+v141
+v142v143
+V1/sub_143"Sub
+%
+v136v144V1/rnd7_144"rnd7:dct8
+$
+v144
+c0v145V1/times0_145"Mul
+#
+v138
+v145v146
+V1/add_146"Add
+%
+v136v147V1/rnd9_147"rnd9:dct8
+#
+v146
+v147v148
+V1/add_148"Add
+%
+v143v149V1/rnd3_149"rnd3:dct8
+#
+v143
+v149v150
+V1/add_150"Add
+%
+v143v151V1/rnd6_151"rnd6:dct8
+
+v151v152
+V1/neg_152"Neg
+#
+v150
+v152v153
+V1/add_153"Add
+%
+v143v154V1/rnd8_154"rnd8:dct8
+#
+v153
+v154v155
+V1/add_155"Add
+'
+v143v156V1/rnd11_156"rnd11:dct8
+
+v156v157
+V1/neg_157"Neg
+#
+v155
+v157v158
+V1/add_158"Add
+%
+v158v159V1/rne3_159"rne3:dct8
+%
+v148v160V1/rnd3_160"rnd3:dct8
+#
+v148
+v160v161
+V1/add_161"Add
+%
+v148v162V1/rnd6_162"rnd6:dct8
+
+v162v163
+V1/neg_163"Neg
+#
+v161
+v163v164
+V1/add_164"Add
+%
+v148v165V1/rnd8_165"rnd8:dct8
+#
+v164
+v165v166
+V1/add_166"Add
+'
+v148v167V1/rnd11_167"rnd11:dct8
+
+v167v168
+V1/neg_168"Neg
+#
+v166
+v168v169
+V1/add_169"Add
+%
+v169v170V1/rne3_170"rne3:dct8
+)
+v159v171V1/wrap14_171"wrap14:dct8
+)
+v170v172V1/wrap14_172"wrap14:dct8
+"
+v171
+c8v173W1/shl3_173"Mul
+"
+v118
+c8v174W1/shl3_174"Mul
+$
+v173
+c7v175W1/times7_175"Mul
+#
+v175
+v174v176
+W1/sub_176"Sub
+%
+v176v177W1/rnd3_177"rnd3:dct8
+$
+v174
+c7v178W1/times7_178"Mul
+#
+v173
+v178v179
+W1/add_179"Add
+%
+v179v180W1/rnd3_180"rnd3:dct8
+%
+v177v181W1/rnd6_181"rnd6:dct8
+#
+v177
+v181v182
+W1/add_182"Add
+%
+v180v183W1/rnd6_183"rnd6:dct8
+#
+v180
+v183v184
+W1/add_184"Add
+'
+v182v185W1/rnd10_185"rnd10:dct8
+#
+v182
+v185v186
+W1/sub_186"Sub
+%
+v184v187W1/rnd4_187"rnd4:dct8
+#
+v186
+v187v188
+W1/sub_188"Sub
+'
+v184v189W1/rnd10_189"rnd10:dct8
+#
+v184
+v189v190
+W1/sub_190"Sub
+%
+v182v191W1/rnd4_191"rnd4:dct8
+#
+v190
+v191v192
+W1/add_192"Add
+%
+v192v193W1/rnd7_193"rnd7:dct8
+
+v193v194
+W1/neg_194"Neg
+#
+v188
+v194v195
+W1/sub_195"Sub
+%
+v192v196W1/rnd9_196"rnd9:dct8
+$
+v196
+c0v197W1/times0_197"Mul
+#
+v195
+v197v198
+W1/sub_198"Sub
+%
+v188v199W1/rnd7_199"rnd7:dct8
+
+v199v200
+W1/neg_200"Neg
+#
+v192
+v200v201
+W1/add_201"Add
+%
+v188v202W1/rnd9_202"rnd9:dct8
+$
+v202
+c0v203W1/times0_203"Mul
+#
+v201
+v203v204
+W1/add_204"Add
+%
+v198v205W1/rnd3_205"rnd3:dct8
+#
+v198
+v205v206
+W1/add_206"Add
+%
+v198v207W1/rnd6_207"rnd6:dct8
+
+v207v208
+W1/neg_208"Neg
+#
+v206
+v208v209
+W1/add_209"Add
+%
+v198v210W1/rnd8_210"rnd8:dct8
+#
+v209
+v210v211
+W1/add_211"Add
+'
+v198v212W1/rnd11_212"rnd11:dct8
+
+v212v213
+W1/neg_213"Neg
+#
+v211
+v213v214
+W1/add_214"Add
+%
+v214v215W1/rne3_215"rne3:dct8
+%
+v204v216W1/rnd3_216"rnd3:dct8
+#
+v204
+v216v217
+W1/add_217"Add
+%
+v204v218W1/rnd6_218"rnd6:dct8
+
+v218v219
+W1/neg_219"Neg
+#
+v217
+v219v220
+W1/add_220"Add
+%
+v204v221W1/rnd8_221"rnd8:dct8
+#
+v220
+v221v222
+W1/add_222"Add
+'
+v204v223W1/rnd11_223"rnd11:dct8
+
+v223v224
+W1/neg_224"Neg
+#
+v222
+v224v225
+W1/add_225"Add
+%
+v225v226W1/rne3_226"rne3:dct8
+)
+v215v227W1/wrap14_227"wrap14:dct8
+)
+v226v228W1/wrap14_228"wrap14:dct8
+!
+v64
+c8v229W2/shl3_229"Mul
+!
+v56
+c8v230W2/shl3_230"Mul
+$
+v229
+c7v231W2/times7_231"Mul
+#
+v231
+v230v232
+W2/sub_232"Sub
+%
+v232v233W2/rnd3_233"rnd3:dct8
+$
+v230
+c7v234W2/times7_234"Mul
+#
+v229
+v234v235
+W2/add_235"Add
+%
+v235v236W2/rnd3_236"rnd3:dct8
+%
+v233v237W2/rnd6_237"rnd6:dct8
+#
+v233
+v237v238
+W2/sub_238"Sub
+%
+v236v239W2/rnd2_239"rnd2:dct8
+#
+v238
+v239v240
+W2/sub_240"Sub
+%
+v236v241W2/rnd6_241"rnd6:dct8
+#
+v236
+v241v242
+W2/sub_242"Sub
+%
+v233v243W2/rnd2_243"rnd2:dct8
+#
+v242
+v243v244
+W2/add_244"Add
+'
+v240v245W2/rnd10_245"rnd10:dct8
+#
+v240
+v245v246
+W2/add_246"Add
+'
+v244v247W2/rnd10_247"rnd10:dct8
+#
+v244
+v247v248
+W2/add_248"Add
+%
+v248v249W2/rnd7_249"rnd7:dct8
+$
+v249
+c0v250W2/times0_250"Mul
+#
+v246
+v250v251
+W2/sub_251"Sub
+%
+v248v252W2/rnd9_252"rnd9:dct8
+#
+v251
+v252v253
+W2/sub_253"Sub
+%
+v246v254W2/rnd7_254"rnd7:dct8
+$
+v254
+c0v255W2/times0_255"Mul
+#
+v248
+v255v256
+W2/add_256"Add
+%
+v246v257W2/rnd9_257"rnd9:dct8
+#
+v256
+v257v258
+W2/add_258"Add
+%
+v253v259W2/rnd3_259"rnd3:dct8
+#
+v253
+v259v260
+W2/add_260"Add
+%
+v253v261W2/rnd6_261"rnd6:dct8
+
+v261v262
+W2/neg_262"Neg
+#
+v260
+v262v263
+W2/add_263"Add
+%
+v253v264W2/rnd8_264"rnd8:dct8
+#
+v263
+v264v265
+W2/add_265"Add
+'
+v253v266W2/rnd11_266"rnd11:dct8
+
+v266v267
+W2/neg_267"Neg
+#
+v265
+v267v268
+W2/add_268"Add
+%
+v268v269W2/rne3_269"rne3:dct8
+%
+v258v270W2/rnd3_270"rnd3:dct8
+#
+v258
+v270v271
+W2/add_271"Add
+%
+v258v272W2/rnd6_272"rnd6:dct8
+
+v272v273
+W2/neg_273"Neg
+#
+v271
+v273v274
+W2/add_274"Add
+%
+v258v275W2/rnd8_275"rnd8:dct8
+#
+v274
+v275v276
+W2/add_276"Add
+'
+v258v277W2/rnd11_277"rnd11:dct8
+
+v277v278
+W2/neg_278"Neg
+#
+v276
+v278v279
+W2/add_279"Add
+%
+v279v280W2/rne3_280"rne3:dct8
+)
+v269v281W2/wrap14_281"wrap14:dct8
+)
+v280v282W2/wrap14_282"wrap14:dct8
+"
+v172
+c8v283W3/shl3_283"Mul
+"
+v117
+c8v284W3/shl3_284"Mul
+#
+v283
+v284v285
+W3/sub_285"Sub
+$
+v285
+c5v286W3/times5_286"Mul
+%
+v286v287W3/rnd3_287"rnd3:dct8
+#
+v283
+v284v288
+W3/add_288"Add
+$
+v288
+c5v289W3/times5_289"Mul
+%
+v289v290W3/rnd3_290"rnd3:dct8
+%
+v287v291W3/rnd6_291"rnd6:dct8
+#
+v287
+v291v292
+W3/sub_292"Sub
+%
+v290v293W3/rnd2_293"rnd2:dct8
+
+v293v294
+W3/neg_294"Neg
+#
+v292
+v294v295
+W3/sub_295"Sub
+%
+v290v296W3/rnd6_296"rnd6:dct8
+#
+v290
+v296v297
+W3/sub_297"Sub
+%
+v287v298W3/rnd2_298"rnd2:dct8
+
+v298v299
+W3/neg_299"Neg
+#
+v297
+v299v300
+W3/add_300"Add
+'
+v295v301W3/rnd10_301"rnd10:dct8
+#
+v295
+v301v302
+W3/sub_302"Sub
+%
+v300v303W3/rnd4_303"rnd4:dct8
+#
+v302
+v303v304
+W3/sub_304"Sub
+'
+v300v305W3/rnd10_305"rnd10:dct8
+#
+v300
+v305v306
+W3/sub_306"Sub
+%
+v295v307W3/rnd4_307"rnd4:dct8
+#
+v306
+v307v308
+W3/add_308"Add
+%
+v308v309W3/rnd7_309"rnd7:dct8
+
+v309v310
+W3/neg_310"Neg
+#
+v304
+v310v311
+W3/sub_311"Sub
+%
+v308v312W3/rnd9_312"rnd9:dct8
+
+v312v313
+W3/neg_313"Neg
+#
+v311
+v313v314
+W3/sub_314"Sub
+%
+v304v315W3/rnd7_315"rnd7:dct8
+
+v315v316
+W3/neg_316"Neg
+#
+v308
+v316v317
+W3/add_317"Add
+%
+v304v318W3/rnd9_318"rnd9:dct8
+
+v318v319
+W3/neg_319"Neg
+#
+v317
+v319v320
+W3/add_320"Add
+%
+v314v321W3/rnd3_321"rnd3:dct8
+#
+v314
+v321v322
+W3/add_322"Add
+%
+v314v323W3/rnd6_323"rnd6:dct8
+
+v323v324
+W3/neg_324"Neg
+#
+v322
+v324v325
+W3/add_325"Add
+%
+v314v326W3/rnd8_326"rnd8:dct8
+#
+v325
+v326v327
+W3/add_327"Add
+'
+v314v328W3/rnd11_328"rnd11:dct8
+
+v328v329
+W3/neg_329"Neg
+#
+v327
+v329v330
+W3/add_330"Add
+%
+v330v331W3/rne3_331"rne3:dct8
+%
+v320v332W3/rnd3_332"rnd3:dct8
+#
+v320
+v332v333
+W3/add_333"Add
+%
+v320v334W3/rnd6_334"rnd6:dct8
+
+v334v335
+W3/neg_335"Neg
+#
+v333
+v335v336
+W3/add_336"Add
+%
+v320v337W3/rnd8_337"rnd8:dct8
+#
+v336
+v337v338
+W3/add_338"Add
+'
+v320v339W3/rnd11_339"rnd11:dct8
+
+v339v340
+W3/neg_340"Neg
+#
+v338
+v340v341
+W3/add_341"Add
+%
+v341v342W3/rne3_342"rne3:dct8
+)
+v331v343W3/wrap14_343"wrap14:dct8
+)
+v342v344W3/wrap14_344"wrap14:dct8
+.
+v50
+shape_1v345output/Y0_345"	Unsqueeze
+/
+v228
+shape_1v346output/Y1_346"	Unsqueeze
+/
+v282
+shape_1v347output/Y2_347"	Unsqueeze
+/
+v344
+shape_1v348output/Y3_348"	Unsqueeze
+.
+v58
+shape_1v349output/Y4_349"	Unsqueeze
+/
+v343
+shape_1v350output/Y5_350"	Unsqueeze
+/
+v281
+shape_1v351output/Y6_351"	Unsqueeze
+/
+v227
+shape_1v352output/Y7_352"	Unsqueeze
+]
+v345
+v346
+v347
+v348
+v349
+v350
+v351
+v352v353output/words_353"Concat*
+axis 
+.
+v353v354output/real_354"Cast*	
+to 
+*
+v354
+scalev355output/scale_355"Mul
+/
+v353v356output/int32_356"Cast*	
+to 
+%
+v356wordsoutput/words"Identity
+!
+v355dct
+output/dct"Identitydct8_c2_w14*Bc0J        *Bc1J       *Bc2J       *Bc3J       *Bc4J       *Bc5J       *Bc6J       *Bc7J       *Bc8J       *BscaleJÌ;fž ¦?*Bshape_1J       R—Bit-accurate 8-point memory-based DCT processor, CORDIC-II unit. Every word equals that of the Verilog. B_IN=8 W=14 G=3 SS=000 cordic2x (H=3, F=3, E=3)ZF
+x
+
+blocks
++samples x0 ... x7 of a block, signed 8 bitsba
+words
+
+blocks
+BY0 ... Y7, 14-bit words of the output, 2 sqrt(2) 2^3 times the DCTbH
+dct
+
+blocks
++the same in units of the orthonormal DCT-IIB
+ B
+dct8r]
+
+repositoryOhttps://github.com/VKHS/Low-power-hardware-efficient-memory-based-DCT-processorr!
+doi10.1007/s11554-022-01243-xr
+licenseMITr
+
+vector_setdct8_c2_w14r
+	rotationsCORDIC-II unitr
+latency_clocks16r	
+B_IN8r
+W14r
+G3r
+SS10r
+SS20r
+SS30r
+MR_MODE1Ê¨
+rnd10"z*y:*half"Constant*
+value*J        :
+z
+halfa"Add:*mask"Constant*
+value*Jÿ       :*size"Constant*
+value*J        :
+a
+maskr"
+BitwiseAnd:
+a
+rm"Sub:
+m
+sizey"DivB9round half up, shift right by 10: floor((z + 2^9) / 2^10)J
+ Rdct8Ê©
+rnd11"z*y:*half"Constant*
+value*J        :
+z
+halfa"Add:*mask"Constant*
+value*Jÿ       :*size"Constant*
+value*J        :
+a
+maskr"
+BitwiseAnd:
+a
+rm"Sub:
+m
+sizey"DivB:round half up, shift right by 11: floor((z + 2^10) / 2^11)J
+ Rdct8Ê¥
+rnd2"z*y:*half"Constant*
+value*J        :
+z
+halfa"Add:*mask"Constant*
+value*J        :*size"Constant*
+value*J        :
+a
+maskr"
+BitwiseAnd:
+a
+rm"Sub:
+m
+sizey"DivB7round half up, shift right by 2: floor((z + 2^1) / 2^2)J
+ Rdct8Ê¥
+rnd3"z*y:*half"Constant*
+value*J        :
+z
+halfa"Add:*mask"Constant*
+value*J        :*size"Constant*
+value*J        :
+a
+maskr"
+BitwiseAnd:
+a
+rm"Sub:
+m
+sizey"DivB7round half up, shift right by 3: floor((z + 2^2) / 2^3)J
+ Rdct8Ê¥
+rnd4"z*y:*half"Constant*
+value*J        :
+z
+halfa"Add:*mask"Constant*
+value*J        :*size"Constant*
+value*J        :
+a
+maskr"
+BitwiseAnd:
+a
+rm"Sub:
+m
+sizey"DivB7round half up, shift right by 4: floor((z + 2^3) / 2^4)J
+ Rdct8Ê¥
+rnd6"z*y:*half"Constant*
+value*J         :
+z
+halfa"Add:*mask"Constant*
+value*J?        :*size"Constant*
+value*J@        :
+a
+maskr"
+BitwiseAnd:
+a
+rm"Sub:
+m
+sizey"DivB7round half up, shift right by 6: floor((z + 2^5) / 2^6)J
+ Rdct8Ê¥
+rnd7"z*y:*half"Constant*
+value*J@        :
+z
+halfa"Add:*mask"Constant*
+value*J        :*size"Constant*
+value*J€        :
+a
+maskr"
+BitwiseAnd:
+a
+rm"Sub:
+m
+sizey"DivB7round half up, shift right by 7: floor((z + 2^6) / 2^7)J
+ Rdct8Ê¥
+rnd8"z*y:*half"Constant*
+value*J€        :
+z
+halfa"Add:*mask"Constant*
+value*Jÿ        :*size"Constant*
+value*J        :
+a
+maskr"
+BitwiseAnd:
+a
+rm"Sub:
+m
+sizey"DivB7round half up, shift right by 8: floor((z + 2^7) / 2^8)J
+ Rdct8Ê¥
+rnd9"z*y:*half"Constant*
+value*J        :
+z
+halfa"Add:*mask"Constant*
+value*Jÿ       :*size"Constant*
+value*J        :
+a
+maskr"
+BitwiseAnd:
+a
+rm"Sub:
+m
+sizey"DivB7round half up, shift right by 9: floor((z + 2^8) / 2^9)J
+ Rdct8Êú
+rne3"z*y:+below"Constant*
+value*J        :)bit"Constant*
+value*J        :*zero"Constant*
+value*J         :)one"Constant*
+value*J        :
+z
+bitb"
+BitwiseAnd:
+b
+zeroeven"Equal:
+even
+zero
+oneodd"Where:
+z
+belowa0"Add:
+a0
+odda"Add:*mask"Constant*
+value*J        :*size"Constant*
+value*J        :
+a
+maskr"
+BitwiseAnd:
+a
+rm"Sub:
+m
+sizey"DivB$round half to even, shift right by 3J
+ Rdct8Êñ
+wrap14"z*y:*half"Constant*
+value*J         :*mask"Constant*
+value*Jÿ?       :
+z
+halfa"Add:
+a
+maskb"
+BitwiseAnd:
+b
+halfy"SubB=two's complement wrap to 14 bits, a register of the processorJ
+ Rdct8

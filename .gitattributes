@@ -1,4 +1,6 @@
-# pictures are binary: no text diffs, no line-ending conversion
+# pictures and model files are binary: no text diffs, no line-ending conversion
+*.onnx binary
+*.h5 binary
 *.png binary
 *.gif binary
 *.mp4 binary

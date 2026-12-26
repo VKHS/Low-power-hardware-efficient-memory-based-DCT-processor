@@ -11,6 +11,6 @@ In this order the chapters lead from the idea to the numbers.
 | 5 | [All result tables](results.md) | Rotations, accuracy, images and compression for every configuration |
 
 Pictures: [animations](../animations/README.md) and [figures](../figures/README.md). Guides: [demos](../demo/README.md), [RTL](../rtl/README.md),
-[HLS](../hls/README.md), [MATLAB](../matlab/README.md), [vectors](../vectors/README.md), [experiments](../experiments/README.md), [results page](../artifact/README.md).
+[HLS](../hls/README.md), [MATLAB](../matlab/README.md), [vectors](../vectors/README.md), [experiments](../experiments/README.md), [model files](../models/README.md), [results page](../artifact/README.md).
 
 Chapters 1, 3 and 5 are written by scripts from the models and the stored results: `make report`.

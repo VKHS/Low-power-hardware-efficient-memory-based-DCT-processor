@@ -68,7 +68,7 @@ def test_a_vivado_file_turns_the_red_row_into_numbers(tmp_path, monkeypatch):
     assert new[:-1] == red[:-1] and new[-1] == "| this repository, `ARCH = 1`, Vivado, XC7A25T | 701 | 337 | 0 | 123 | 77 |"
 
 
-DOCS = ["README.md", "demo/README.md", "rtl/README.md", "hls/README.md", "matlab/README.md", "vectors/README.md", "artifact/README.md", "experiments/README.md", "docs/README.md",
+DOCS = ["README.md", "demo/README.md", "rtl/README.md", "hls/README.md", "matlab/README.md", "vectors/README.md", "artifact/README.md", "experiments/README.md", "models/README.md", "docs/README.md",
         "docs/implementation.md", "docs/accuracy.md", "docs/fpga.md", "docs/clock_by_clock.md", "docs/results.md", "animations/README.md", "figures/README.md"]
 
 

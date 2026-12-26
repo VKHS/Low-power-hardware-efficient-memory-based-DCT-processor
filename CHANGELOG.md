@@ -28,6 +28,11 @@
   floorplan on the Artix-7. `docs/fpga.md` has the results.
 * `demo/`: three self-checking demos. Smoke test with a quick mode; strict lint of 20 configurations.
 
+**Model files**
+
+* `models/`: the nine configurations as bit-accurate ONNX graphs whose nodes have the names of the flow graph, and an HDF5 file with the schedule,
+  the memory contents of the film, transform matrices, results and vectors.
+
 **Order**
 
 * `docs/`, `animations/`, `figures/`, `demo/` and `experiments/` have index pages. The details of the old front page are now in

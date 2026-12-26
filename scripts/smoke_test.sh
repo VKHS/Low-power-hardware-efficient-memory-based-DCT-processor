@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Smoke test: everything that the tools installed on this machine can run.
 #   python tests -> HLS C simulation (g++) -> Verilog simulation (Icarus) -> lint and random test (Verilator)
-#   -> netlists (Yosys) -> demos -> results page (Node) -> MATLAB/Octave
+#   -> netlists (Yosys) -> demos -> model files (ONNX, HDF5) -> results page (Node) -> MATLAB/Octave
 # Missing tools are reported and skipped; any failing check makes the script fail.
 #
 #   ./scripts/smoke_test.sh           # all of it, some minutes
@@ -62,6 +62,11 @@ if [ "$quick" = quick ]; then
     run "demo: one block, clock by clock" "$PY" demo/01_one_block.py
 else
     run "demos" "$PY" demo/run_all.py
+fi
+if "$PY" -c "import onnx, h5py" 2>/dev/null; then
+    run "models: every vector set through the ONNX graphs, files up to date" "$PY" scripts/make_models.py --check
+else
+    skip+=("models: the packages onnx and h5py are not installed")
 fi
 if have node; then
     run "results page: checks in Node" node artifact/tests/selfcheck.js artifact/index.html
