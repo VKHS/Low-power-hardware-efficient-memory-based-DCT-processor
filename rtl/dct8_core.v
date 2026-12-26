@@ -31,6 +31,8 @@
 // * The distributed controller is four small decoders of a shared 3-bit phase
 //   counter (dct8_ctrl.v, generated from the modulo schedule).  Every write
 //   port and the CORDIC pipeline register are enabled only when used.
+// * ARCH = 1 and 0 hold the same words in the same registers on the same clocks;
+//   ARCH = 1 needs less than half of the logic (docs/fpga.md).
 // * ce stalls the processor; in_valid is sampled with x0 and tags the block;
 //   out_valid / out_index / out_last describe out_data.
 // ============================================================================
@@ -43,8 +45,9 @@ module dct8_core #(
     parameter SS2     = 0,     //                       after butterfly stage 2
     parameter SS3     = 0,     //                       after butterfly stage 3
     parameter MR_MODE = 0,     // 0: Table 1 micro-rotations, 1: extended CORDIC-II
-    parameter STYLE   = 0      // adders: 0 behavioural, 1 carry-save + CLA
-) (
+    parameter STYLE   = 0,     // adders of cordic2_mr: 0 behavioural, 1 carry-save + CLA
+    parameter ARCH    = 1      // 1: memory with the wires of the schedule only, folded Table 1 unit
+) (                            // 0: multi-port banks with addresses, direct adders
     input  wire                   clk,
     input  wire                   rst,        // synchronous, active high
     input  wire                   ce,
@@ -102,30 +105,44 @@ module dct8_core #(
     dct8_ctrl_io u_ctrl_io (
         .phase(phase), .ib_we(ib_we), .ob_raddr(ob_raddr), .out_k(out_k), .out_start(out_start));
 
-    // ------------------------------------------------- input buffer (1 word)
+    // ------------------------------------------------------- butterfly unit
+    wire signed [W-1:0] b0_a, b0_b, b1_a, b1_b;
+    wire signed [W-1:0] b0_sum, b0_diff, b1_sum, b1_diff;
+    wire b0_scale = (b0_stage == 2'd1) ? (SS1 != 0) : (b0_stage == 2'd2) ? (SS2 != 0) : (SS3 != 0);
+    wire b1_scale = (b1_stage == 2'd1) ? (SS1 != 0) : (b1_stage == 2'd2) ? (SS2 != 0) : (SS3 != 0);
+    dct8_bf_pe #(.W(W)) u_bf0 (.a(b0_a), .b(b0_b), .scale(b0_scale), .sum(b0_sum), .diff(b0_diff));
+    dct8_bf_pe #(.W(W)) u_bf1 (.a(b1_a), .b(b1_b), .scale(b1_scale), .sum(b1_sum), .diff(b1_diff));
+
+    // -------------------------------------------------- central CORDIC unit
+    wire signed [W-1:0] mm_rd0, mm_rd1, mr_u, mr_v;
+    generate if (ARCH != 0 && MR_MODE == 0 && G == 3) begin : g_mr1
+        cordic2_t1 #(.W(W)) u_mr (
+            .clk(clk), .ce(ce), .issue(mr_issue), .k(mr_k), .u(mm_rd0), .v(mm_rd1),
+            .u_out(mr_u), .v_out(mr_v));
+    end else begin : g_mr0
+        cordic2_mr #(.W(W), .G(G), .MR_MODE(MR_MODE), .STYLE(STYLE)) u_mr (
+            .clk(clk), .ce(ce), .issue(mr_issue), .k(mr_k), .u(mm_rd0), .v(mm_rd1),
+            .u_out(mr_u), .v_out(mr_v));
+    end endgenerate
+
+    // ----------------------------------------------------------------- memory
+    wire signed [W-1:0] ob_rd;
+    generate if (ARCH != 0) begin : g_store
+    dct8_store #(.W(W)) u_store (
+        .clk(clk), .ce(ce), .phase(phase), .x_in(x_in),
+        .b0_sum(b0_sum), .b0_diff(b0_diff), .b1_sum(b1_sum), .b1_diff(b1_diff), .mr_u(mr_u), .mr_v(mr_v),
+        .b0_a(b0_a), .b0_b(b0_b), .b1_a(b1_a), .b1_b(b1_b), .mr_a(mm_rd0), .mr_b(mm_rd1), .ob_rd(ob_rd));
+    end else begin : g_banks
+    // IB: input buffer (1 word)
     reg signed [W-1:0] ib;
     always @(posedge clk) begin
         if (ce && ib_we)
             ib <= x_in;
     end
+    wire signed [W-1:0] bm_rd0, bm_rd1;
+    assign b0_a = b0_a_ib ? ib   : bm_rd0;
+    assign b0_b = b0_b_in ? x_in : bm_rd1;
 
-    // ------------------------------------------------------- butterfly unit
-    wire signed [W-1:0] bm_rd0, bm_rd1, bm_rd2, bm_rd3;
-    wire signed [W-1:0] b0_a = b0_a_ib ? ib   : bm_rd0;
-    wire signed [W-1:0] b0_b = b0_b_in ? x_in : bm_rd1;
-    wire signed [W-1:0] b0_sum, b0_diff, b1_sum, b1_diff;
-    wire b0_scale = (b0_stage == 2'd1) ? (SS1 != 0) : (b0_stage == 2'd2) ? (SS2 != 0) : (SS3 != 0);
-    wire b1_scale = (b1_stage == 2'd1) ? (SS1 != 0) : (b1_stage == 2'd2) ? (SS2 != 0) : (SS3 != 0);
-    dct8_bf_pe #(.W(W)) u_bf0 (.a(b0_a),   .b(b0_b),   .scale(b0_scale), .sum(b0_sum), .diff(b0_diff));
-    dct8_bf_pe #(.W(W)) u_bf1 (.a(bm_rd2), .b(bm_rd3), .scale(b1_scale), .sum(b1_sum), .diff(b1_diff));
-
-    // -------------------------------------------------- central CORDIC unit
-    wire signed [W-1:0] mm_rd0, mm_rd1, mr_u, mr_v;
-    cordic2_mr #(.W(W), .G(G), .MR_MODE(MR_MODE), .STYLE(STYLE)) u_mr (
-        .clk(clk), .ce(ce), .issue(mr_issue), .k(mr_k), .u(mm_rd0), .v(mm_rd1),
-        .u_out(mr_u), .v_out(mr_v));
-
-    // ----------------------------------------------------------- memory banks
     // write-port sources (fixed wiring), enabled by the decoders
     wire b0s_bm = b0_en & (b0_sum_bank  == 2'd0), b0s_mm = b0_en & (b0_sum_bank  == 2'd1);
     wire b0s_ob = b0_en & (b0_sum_bank  == 2'd2);
@@ -145,7 +162,7 @@ module dct8_core #(
         .waddr({b1_diff_addr, b1_sum_addr, b0_diff_addr, b0_sum_addr}),
         .wdata({b1_diff, b1_sum, b0_diff, b0_sum}),
         .raddr({b1_b_addr, b1_a_addr, b0_b_addr, b0_a_addr}),
-        .rdata({bm_rd3, bm_rd2, bm_rd1, bm_rd0}));
+        .rdata({b1_b, b1_a, bm_rd1, bm_rd0}));
 
     // MM: memory bank (operands of the central CORDIC unit, two read ports)
     dct8_mem_bank #(.N(SCHED_MM_WORDS), .AW(3), .W(W), .NWP(6), .NRP(2)) u_mm (
@@ -157,7 +174,6 @@ module dct8_core #(
         .rdata({mm_rd1, mm_rd0}));
 
     // OB: output buffer -- the rearrange unit (in-order read-out)
-    wire signed [W-1:0] ob_rd;
     dct8_mem_bank #(.N(SCHED_OB_WORDS), .AW(3), .W(W), .NWP(6), .NRP(1)) u_ob (
         .clk(clk), .ce(ce),
         .we({mr_ob, mr_ob, b1d_ob, b1s_ob, b0d_ob, b0s_ob}),
@@ -165,6 +181,7 @@ module dct8_core #(
         .wdata({mr_v, mr_u, b1_diff, b1_sum, b0_diff, b0_sum}),
         .raddr(ob_raddr),
         .rdata(ob_rd));
+    end endgenerate
 
     // -------------------------------------------- block tags and output register
     reg [SCHED_OUT_BLOCK:0] tags;     // tags[0]: block entering now, tags[i]: i blocks ago

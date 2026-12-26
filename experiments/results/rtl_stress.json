@@ -1,0 +1,76 @@
+{
+ "experiment": "rtl_stress",
+ "command": "python3 experiments/rtl_stress.py",
+ "rtl_sha256": "a222bf1fc854041d6c81762ad0cf6500dad4ba9bc647dda8355a3e5eb4799657",
+ "tools": {
+  "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+ },
+ "rows": [
+  {
+   "w": 8,
+   "safe_scaling": 1,
+   "mode": "table1",
+   "clocks": 40000000,
+   "words": 32813130,
+   "blocks": 4101697,
+   "pauses": 2501218,
+   "resets": 48,
+   "wrong": 0
+  },
+  {
+   "w": 10,
+   "safe_scaling": 1,
+   "mode": "table1",
+   "clocks": 40000000,
+   "words": 32820854,
+   "blocks": 4102668,
+   "pauses": 2499799,
+   "resets": 46,
+   "wrong": 0
+  },
+  {
+   "w": 12,
+   "safe_scaling": 0,
+   "mode": "table1",
+   "clocks": 40000000,
+   "words": 32806319,
+   "blocks": 4100832,
+   "pauses": 2496045,
+   "resets": 34,
+   "wrong": 0
+  },
+  {
+   "w": 14,
+   "safe_scaling": 0,
+   "mode": "table1",
+   "clocks": 40000000,
+   "words": 32801593,
+   "blocks": 4100240,
+   "pauses": 2500148,
+   "resets": 30,
+   "wrong": 0
+  },
+  {
+   "w": 16,
+   "safe_scaling": 0,
+   "mode": "table1",
+   "clocks": 40000000,
+   "words": 32813744,
+   "blocks": 4101762,
+   "pauses": 2499603,
+   "resets": 34,
+   "wrong": 0
+  },
+  {
+   "w": 14,
+   "safe_scaling": 0,
+   "mode": "cordic2x",
+   "clocks": 40000000,
+   "words": 32805150,
+   "blocks": 4100681,
+   "pauses": 2500766,
+   "resets": 27,
+   "wrong": 0
+  }
+ ]
+}

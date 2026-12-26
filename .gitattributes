@@ -1,0 +1,15 @@
+# pictures are binary: no text diffs, no line-ending conversion
+*.png binary
+*.gif binary
+*.mp4 binary
+
+# language statistics of GitHub: a hardware design with models, tools and pages around it
+*.v linguist-language=Verilog
+*.py linguist-detectable=false
+artifact/** linguist-detectable=false
+artifact/index.html linguist-generated=true
+vectors/** linguist-generated=true
+figures/*.svg linguist-generated=true
+animations/*.svg linguist-generated=true
+docs/clock_by_clock.csv linguist-generated=true
+experiments/results/*.json linguist-generated=true

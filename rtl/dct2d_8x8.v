@@ -31,7 +31,8 @@ module dct2d_8x8 #(
     parameter OUT_W     = 12,
     parameter OUT_FRAC  = 0,
     parameter MR_MODE   = 0,
-    parameter STYLE     = 0
+    parameter STYLE     = 0,
+    parameter ARCH      = 1             // 1: compact, 0: multi-port banks (see dct8_core.v)
 ) (
     input  wire                     clk,
     input  wire                     rst,
@@ -47,7 +48,12 @@ module dct2d_8x8 #(
     localparam SS_COL = SS1_COL + SS2_COL + SS3_COL;
     localparam E_ROW  = (W_ROW - B_IN  - (3 - SS_ROW)) - SS_ROW;
     localparam E_COL  = (W_COL - W_ROW - (3 - SS_COL)) - SS_COL;
-    localparam OUT_SHIFT = E_ROW + E_COL + 3 - OUT_FRAC;
+    // E_ROW + E_COL + 3 - OUT_FRAC = W_COL - (B_IN + 3 + OUT_FRAC).  Written with positive numbers only,
+    // because some tools treat an overridden parameter as unsigned.
+    localparam OUT_REF   = B_IN + 3 + OUT_FRAC;
+    localparam OUT_RIGHT = (W_COL > OUT_REF) ? 1 : 0;
+    localparam OUT_SHR   = OUT_RIGHT ? W_COL - OUT_REF : 1;
+    localparam OUT_SHL   = OUT_RIGHT ? 0 : OUT_REF - W_COL;
     localparam WR        = W_COL + OUT_W;                       // no overflow before wrap
 
     // ------------------------------------------------------------- row pass
@@ -55,7 +61,7 @@ module dct2d_8x8 #(
     wire [2:0]              r_index;
     wire signed [W_ROW-1:0] r_data;
     dct8_core #(.B_IN(B_IN), .W(W_ROW), .G(G_ROW), .SS1(SS1_ROW), .SS2(SS2_ROW), .SS3(SS3_ROW),
-                .MR_MODE(MR_MODE), .STYLE(STYLE)) u_row (
+                .MR_MODE(MR_MODE), .STYLE(STYLE), .ARCH(ARCH)) u_row (
         .clk(clk), .rst(rst), .ce(ce), .in_valid(in_valid), .in_data(in_data),
         .out_valid(r_valid), .out_index(r_index), .out_last(r_last), .out_data(r_data));
 
@@ -71,7 +77,7 @@ module dct2d_8x8 #(
     wire [2:0]              c_index;
     wire signed [W_COL-1:0] c_data;
     dct8_core #(.B_IN(W_ROW), .W(W_COL), .G(G_COL), .SS1(SS1_COL), .SS2(SS2_COL), .SS3(SS3_COL),
-                .MR_MODE(MR_MODE), .STYLE(STYLE)) u_col (
+                .MR_MODE(MR_MODE), .STYLE(STYLE), .ARCH(ARCH)) u_col (
         .clk(clk), .rst(rst), .ce(ce & t_active), .in_valid(t_valid), .in_data(t_data),
         .out_valid(c_valid), .out_index(c_index), .out_last(c_last), .out_data(c_data));
 
@@ -79,10 +85,10 @@ module dct2d_8x8 #(
     wire signed [WR-1:0] c_ext = c_data;
     wire signed [WR-1:0] c_rnd;
     generate
-    if (OUT_SHIFT >= 1) begin : g_rnd
-        dct8_rne #(.W(WR), .S(OUT_SHIFT)) u_rnd (.z(c_ext), .q(c_rnd));
+    if (OUT_RIGHT) begin : g_rnd
+        dct8_rne #(.W(WR), .S(OUT_SHR)) u_rnd (.z(c_ext), .q(c_rnd));
     end else begin : g_shl
-        assign c_rnd = c_ext <<< (-OUT_SHIFT);
+        assign c_rnd = c_ext <<< OUT_SHL;
     end
     endgenerate
 

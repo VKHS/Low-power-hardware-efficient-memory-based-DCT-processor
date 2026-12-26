@@ -1,0 +1,34 @@
+{
+ "experiment": "rtl_exhaustive",
+ "command": "python3 experiments/rtl_exhaustive.py",
+ "rtl_sha256": "a222bf1fc854041d6c81762ad0cf6500dad4ba9bc647dda8355a3e5eb4799657",
+ "tools": {
+  "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+ },
+ "rows": [
+  {
+   "w": 8,
+   "every": 1,
+   "inputs": 196608,
+   "wrong": 0
+  },
+  {
+   "w": 10,
+   "every": 1,
+   "inputs": 3145728,
+   "wrong": 0
+  },
+  {
+   "w": 12,
+   "every": 1,
+   "inputs": 50331648,
+   "wrong": 0
+  },
+  {
+   "w": 14,
+   "every": 1,
+   "inputs": 805306368,
+   "wrong": 0
+  }
+ ]
+}

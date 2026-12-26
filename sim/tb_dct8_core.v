@@ -23,6 +23,7 @@ module tb_dct8_core;
     parameter SS3       = 0;
     parameter MR_MODE   = 0;
     parameter STYLE     = 0;
+    parameter ARCH      = 1;
     parameter N_STIM    = 2656;
     parameter N_EXP     = 2608;
     parameter FIRST_OUT = 16;
@@ -34,7 +35,7 @@ module tb_dct8_core;
     wire signed [W-1:0]   out_data;
 
     dct8_core #(.B_IN(B_IN), .W(W), .G(G), .SS1(SS1), .SS2(SS2), .SS3(SS3), .MR_MODE(MR_MODE),
-                .STYLE(STYLE)) dut (
+                .STYLE(STYLE), .ARCH(ARCH)) dut (
         .clk(clk), .rst(rst), .ce(ce), .in_valid(in_valid), .in_data(in_data),
         .out_valid(out_valid), .out_index(out_index), .out_last(out_last), .out_data(out_data));
 
@@ -111,8 +112,8 @@ module tb_dct8_core;
             errors = errors + 1;
         end
         if (errors == 0)
-            $display("PASS: dct8_core B_IN=%0d W=%0d G=%0d SS=%0d%0d%0d MR_MODE=%0d STYLE=%0d -- %0d coefficients bit-exact, latency %0d",
-                     B_IN, W, G, SS1, SS2, SS3, MR_MODE, STYLE, N_EXP, FIRST_OUT);
+            $display("PASS: dct8_core B_IN=%0d W=%0d G=%0d SS=%0d%0d%0d MR_MODE=%0d ARCH=%0d STYLE=%0d -- %0d coefficients bit-exact, latency %0d",
+                     B_IN, W, G, SS1, SS2, SS3, MR_MODE, ARCH, STYLE, N_EXP, FIRST_OUT);
         else
             $display("FAIL: dct8_core W=%0d MR_MODE=%0d STYLE=%0d -- %0d errors", W, MR_MODE, STYLE, errors);
         $finish;

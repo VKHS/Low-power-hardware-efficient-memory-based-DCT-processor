@@ -38,7 +38,7 @@ def main(argv=None) -> int:
                   f"0 multipliers")
     elif a.cmd == "emit":
         sch = emit.write(a.root)
-        print(f"wrote rtl/dct8_ctrl.v, rtl/dct8_sched_params.vh, hls/src/dct8_sched.h, "
+        print(f"wrote rtl/dct8_ctrl.v, rtl/dct8_store.v, rtl/dct8_sched_params.vh, hls/src/dct8_sched.h, "
               f"vectors/schedule.json (T0 = {sch.t0}, words {sch.nregs})")
     elif a.cmd == "vectors":
         man = vectors.write_all(a.out)

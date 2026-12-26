@@ -1,0 +1,8 @@
+set_property LOC E3 [get_ports clk]
+set_property IOSTANDARD LVCMOS33 [get_ports clk]
+set_property LOC C2 [get_ports rst_in]
+set_property IOSTANDARD LVCMOS33 [get_ports rst_in]
+set_property LOC D9 [get_ports d]
+set_property IOSTANDARD LVCMOS33 [get_ports d]
+set_property LOC H5 [get_ports q]
+set_property IOSTANDARD LVCMOS33 [get_ports q]

@@ -15,6 +15,7 @@ MAN = json.loads((ROOT / "vectors" / "manifest.json").read_text())
 def test_generated_controller_is_current():
     sch = schedule.build()
     assert (ROOT / "rtl" / "dct8_ctrl.v").read_text() == emit.ctrl_verilog(sch)
+    assert (ROOT / "rtl" / "dct8_store.v").read_text() == emit.store_verilog(sch)
     assert (ROOT / "rtl" / "dct8_sched_params.vh").read_text() == emit.params_vh(sch)
     assert (ROOT / "hls" / "src" / "dct8_sched.h").read_text() == emit.hls_header(sch)
 

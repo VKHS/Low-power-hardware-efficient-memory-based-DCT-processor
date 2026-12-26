@@ -1,0 +1,123 @@
+{
+ "experiment": "place_route",
+ "command": "python3 experiments/place_route.py",
+ "rtl_sha256": "a222bf1fc854041d6c81762ad0cf6500dad4ba9bc647dda8355a3e5eb4799657",
+ "tools": {
+  "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+  "nextpnr-himbaechel": "\"nextpnr-himbaechel\" -- Next Generation Place and Route (Version nextpnr-0.11.1-229-g08f929de) with experiments/fpga/nextpnr_carry_bypass.patch"
+ },
+ "rows": [
+  {
+   "device": "XC7A50T-1",
+   "design": "8-point",
+   "w": 8,
+   "mode": "table1",
+   "arch": "compact",
+   "seeds": 5,
+   "mhz_median": 103.2,
+   "mhz_min": 97.9,
+   "mhz_max": 109.1,
+   "lut_sites": 544,
+   "ff": 239,
+   "slices": 204
+  },
+  {
+   "device": "XC7A50T-1",
+   "design": "8-point",
+   "w": 10,
+   "mode": "table1",
+   "arch": "compact",
+   "seeds": 5,
+   "mhz_median": 103.8,
+   "mhz_min": 100.1,
+   "mhz_max": 106.7,
+   "lut_sites": 644,
+   "ff": 283,
+   "slices": 235
+  },
+  {
+   "device": "XC7A50T-1",
+   "design": "8-point",
+   "w": 12,
+   "mode": "table1",
+   "arch": "compact",
+   "seeds": 5,
+   "mhz_median": 106.9,
+   "mhz_min": 102.1,
+   "mhz_max": 109.3,
+   "lut_sites": 703,
+   "ff": 327,
+   "slices": 266
+  },
+  {
+   "device": "XC7A50T-1",
+   "design": "8-point",
+   "w": 14,
+   "mode": "table1",
+   "arch": "compact",
+   "seeds": 5,
+   "mhz_median": 98.8,
+   "mhz_min": 93.6,
+   "mhz_max": 106.1,
+   "lut_sites": 815,
+   "ff": 371,
+   "slices": 312
+  },
+  {
+   "device": "XC7A50T-1",
+   "design": "8-point",
+   "w": 16,
+   "mode": "table1",
+   "arch": "compact",
+   "seeds": 5,
+   "mhz_median": 101.8,
+   "mhz_min": 98.9,
+   "mhz_max": 109.8,
+   "lut_sites": 880,
+   "ff": 415,
+   "slices": 327
+  },
+  {
+   "device": "XC7A50T-1",
+   "design": "8-point",
+   "w": 14,
+   "mode": "cordic2x",
+   "arch": "compact",
+   "seeds": 5,
+   "mhz_median": 48.9,
+   "mhz_min": 47.8,
+   "mhz_max": 49.5,
+   "lut_sites": 1496,
+   "ff": 363,
+   "slices": 426
+  },
+  {
+   "device": "XC7A50T-1",
+   "design": "8-point",
+   "w": 14,
+   "mode": "table1",
+   "arch": "multi-port banks",
+   "seeds": 5,
+   "mhz_median": 75.5,
+   "mhz_min": 66.8,
+   "mhz_max": 77.1,
+   "lut_sites": 1814,
+   "ff": 407,
+   "slices": 487
+  },
+  {
+   "device": "XC7A50T-1",
+   "design": "8 x 8",
+   "w": 14,
+   "mode": "table1",
+   "arch": "compact",
+   "seeds": 5,
+   "mhz_median": 100.5,
+   "mhz_min": 92.9,
+   "mhz_max": 104.8,
+   "lut_sites": 1757,
+   "ff": 783,
+   "slices": 565
+  }
+ ]
+}

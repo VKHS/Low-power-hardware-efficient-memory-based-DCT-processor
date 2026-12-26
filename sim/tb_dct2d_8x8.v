@@ -26,6 +26,7 @@ module tb_dct2d_8x8;
     parameter OUT_FRAC  = 0;
     parameter MR_MODE   = 0;
     parameter STYLE     = 0;
+    parameter ARCH      = 1;
     parameter N_STIM    = 2440;
     parameter N_EXP     = 2240;
     parameter FIRST_OUT = 97;
@@ -39,7 +40,7 @@ module tb_dct2d_8x8;
     dct2d_8x8 #(.B_IN(B_IN), .W_ROW(W_ROW), .G_ROW(G_ROW), .SS1_ROW(SS1_ROW), .SS2_ROW(SS2_ROW),
                 .SS3_ROW(SS3_ROW), .W_COL(W_COL), .G_COL(G_COL), .SS1_COL(SS1_COL),
                 .SS2_COL(SS2_COL), .SS3_COL(SS3_COL), .OUT_W(OUT_W), .OUT_FRAC(OUT_FRAC),
-                .MR_MODE(MR_MODE), .STYLE(STYLE)) dut (
+                .MR_MODE(MR_MODE), .STYLE(STYLE), .ARCH(ARCH)) dut (
         .clk(clk), .rst(rst), .ce(ce), .in_valid(in_valid), .in_data(in_data),
         .out_valid(out_valid), .out_u(out_u), .out_v(out_v), .out_data(out_data));
 
@@ -110,8 +111,8 @@ module tb_dct2d_8x8;
             errors = errors + 1;
         end
         if (errors == 0)
-            $display("PASS: dct2d_8x8 W_ROW=%0d W_COL=%0d MR_MODE=%0d STYLE=%0d -- %0d coefficients bit-exact, latency %0d",
-                     W_ROW, W_COL, MR_MODE, STYLE, N_EXP, FIRST_OUT);
+            $display("PASS: dct2d_8x8 W_ROW=%0d W_COL=%0d MR_MODE=%0d ARCH=%0d STYLE=%0d -- %0d coefficients bit-exact, latency %0d",
+                     W_ROW, W_COL, MR_MODE, ARCH, STYLE, N_EXP, FIRST_OUT);
         else
             $display("FAIL: dct2d_8x8 MR_MODE=%0d STYLE=%0d -- %0d errors", MR_MODE, STYLE, errors);
         $finish;

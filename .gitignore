@@ -11,3 +11,4 @@ build_hls_*/
 *.log
 .Xil/
 vivado_*/
+demo/out/

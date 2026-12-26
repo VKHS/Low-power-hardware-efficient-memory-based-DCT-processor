@@ -1,0 +1,74 @@
+diff --git a/himbaechel/uarch/xilinx/pack_carry.cc b/himbaechel/uarch/xilinx/pack_carry.cc
+index 93041483..58aa3d41 100644
+--- a/himbaechel/uarch/xilinx/pack_carry.cc
++++ b/himbaechel/uarch/xilinx/pack_carry.cc
+@@ -286,9 +286,22 @@ void XC7Packer::pack_carries()
+             // FIXME: in multiple fanout cases, cell duplication will probably be cheaper
+             // than feed-throughs
+             CellInfo *s_lut = nullptr, *di_lut = nullptr;
++            // DI can also come from the slice bypass input (AX ... DX).  Use it when DI is a net of the
++            // design that no LUT of this chain drives; the O5 output, and with it the limit of five
++            // shared LUT inputs, is then not needed.  AX can also feed CYINIT, so the first position of
++            // a chain keeps the O5 path.
++            auto is_const = [&](NetInfo *net) {
++                return net->name == ctx->id("$PACKER_GND_NET") || net->name == ctx->id("$PACKER_VCC_NET");
++            };
++            NetInfo *cyinit = (i == 0) ? c4->getPort(id_CYINIT) : nullptr;
++            bool di_bypass = c4_di && !is_const(c4_di) &&
++                             !(c4_di->users.entries() == 1 && c4_di->driver.cell != nullptr &&
++                               lut_types.count(c4_di->driver.cell->type)) &&
++                             (cyinit == nullptr || cyinit == c4_di);
+             if (c4_s) {
+                 if (c4_s->users.entries() == 1 && c4_s->driver.cell != nullptr &&
+-                    lut_types.count(c4_s->driver.cell->type)) {
++                    (lut_types.count(c4_s->driver.cell->type) ||
++                     (di_bypass && c4_s->driver.cell->type == id_LUT6))) {
+                     s_lut = c4_s->driver.cell;
+                     for (int j = 0; j < 5; j++) {
+                         NetInfo *ix = s_lut->getPort(ctx->idf("I%d", j));
+@@ -314,9 +327,9 @@ void XC7Packer::pack_carries()
+             int lut_inp_count = int(unique_lut_inputs.size());
+             if (!s_lut)
+                 ++lut_inp_count; // for feedthrough
+-            if (!di_lut)
++            if (!di_lut && !di_bypass)
+                 ++lut_inp_count; // for feedthrough
+-            if (lut_inp_count > 5) {
++            if (lut_inp_count > 5 && !di_bypass) {
+                 // Must use feedthrough for at least one LUT
+                 di_lut = nullptr;
+                 if (s_inputs > 4)
+@@ -331,7 +344,7 @@ void XC7Packer::pack_carries()
+                 s_lut = s_feed;
+                 carry_feed_through_luts++;
+             }
+-            if (!di_lut && c4_di) {
++            if (!di_lut && c4_di && !di_bypass) {
+                 PortRef pr;
+                 pr.cell = c4;
+                 pr.port = ctx->idf("DI[%d]", z);
+diff --git a/himbaechel/uarch/xilinx/xilinx.cc b/himbaechel/uarch/xilinx/xilinx.cc
+index 1e4715f6..9966a207 100644
+--- a/himbaechel/uarch/xilinx/xilinx.cc
++++ b/himbaechel/uarch/xilinx/xilinx.cc
+@@ -637,9 +637,18 @@ void XilinxImpl::assign_cell_tags()
+             for (int i = 0; i < 4; i++) {
+                 ct.carry.out_sigs[i] = ci->getPort(ctx->idf("O%d", i));
+                 ct.carry.cout_sigs[i] = ci->getPort(ctx->idf("CO%d", i));
+-                ct.carry.x_sigs[i] = nullptr;
++                // DI from the bypass input unless the 5LUT of the same slice position drives it
++                NetInfo *di = ci->getPort(ctx->idf("DI%d", i));
++                bool from_lut = di && di->driver.cell && di->users.entries() == 1 &&
++                                di->driver.cell->type == id_SLICE_LUTX && di->driver.cell->cluster != ClusterId() &&
++                                di->driver.cell->cluster == ci->cluster;
++                ct.carry.x_sigs[i] = (di && di->driver.cell && !from_lut) ? di : nullptr;
+             }
+-            ct.carry.x_sigs[0] = ci->getPort(id_CYINIT);
++            NetInfo *cyinit = ci->getPort(id_CYINIT);
++            bool cyinit_const = cyinit && cyinit->driver.cell &&
++                                cyinit->driver.cell->type.in(ctx->id("PSEUDO_GND"), ctx->id("PSEUDO_VCC"), id_GND, id_VCC);
++            if (cyinit && (ct.carry.x_sigs[0] == nullptr || !cyinit_const))
++                ct.carry.x_sigs[0] = cyinit;
+         } else if (ci->type == id_RAMB18E1_RAMB18E1 || ci->type == id_RAMB36E1_RAMB36E1) {
+             bool read_sdp = ((ci->type == id_RAMB18E1_RAMB18E1 &&
+                               int_or_default(ci->params, ctx->id("READ_WIDTH_B"), 0) == 36) ||
